@@ -1,0 +1,295 @@
+/* index, hotels და rooms გვერდებზე გამოყენებული რეიტინგის ვარსკვლავები. */
+.star {
+  color: var(--color-star);
+}
+
+.star--filled {
+  color: var(--color-star-filled);
+}
+
+/* მთავარი ბანერი სათაურით, აღწერითა და ძიების ველით. */
+.hero {
+  background: var(--gradient-hero);
+  padding: var(--space-20) var(--space-none) var(--space-16);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  align-items: center;
+}
+
+/* ბანერის სათაური. */
+.hero h2 {
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-extrabold);
+  color: var(--color-text-primary);
+}
+
+/* ბანერის მოკლე აღწერა. */
+.hero p {
+  margin-bottom: var(--space-4);
+  font-size: var(--font-size-base);
+}
+
+/* ძიების ველის გარე განლაგება და ფოკუსის ვიზუალური ეფექტი. */
+.search-bar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.search-bar-div {
+  width: 100%;
+  max-width: 560px;
+  padding: var(--space-1) var(--space-1) var(--space-1) var(--space-4);
+  border: var(--border-subtle);
+  border-radius: var(--radius-search);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--color-surface);
+  transition:
+    border-color var(--duration-standard) var(--ease-standard),
+    box-shadow var(--duration-standard) var(--ease-standard);
+}
+
+.search-bar-div:focus-within {
+  border-color: var(--color-primary-focus);
+  box-shadow: var(--shadow-focus);
+}
+
+/* საძიებო ტექსტის ველი და ღილაკი. */
+.search-bar-input {
+  border: var(--border-none);
+  background: var(--color-transparent);
+  font-size: var(--font-size-md);
+  color: var(--color-text-primary);
+  width: 100%;
+  height: 2rem;
+}
+
+.search-bar-input:focus {
+  outline: var(--border-none);
+}
+
+.search-bar-button {
+  height: 36px;
+  padding: var(--space-none) var(--space-search-button-inline);
+  background-color: var(--color-primary);
+  color: var(--color-surface);
+  border-radius: var(--radius-md);
+  border: var(--border-none);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-standard) var(--ease-standard),
+    box-shadow var(--duration-standard) var(--ease-standard);
+}
+
+.search-bar-button:hover {
+  background-color: var(--color-primary-hover);
+  box-shadow: var(--shadow-button-hover);
+}
+
+/* სასტუმროების სიის სიგანისა და გვერდითი დაშორებების შეზღუდვა. */
+.hotel-listing {
+  max-width: 1280px;
+  margin: var(--space-none) auto;
+  padding: var(--space-none) var(--space-6) var(--space-16);
+}
+
+/* სათაური და ფილტრის ღილაკი ერთ ჰორიზონტალურ ზოლში. */
+.hotel-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  padding: var(--space-12) var(--space-none) var(--space-8);
+}
+
+/* სასტუმროს ბარათების ბადე. */
+.hotels {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--space-6);
+}
+
+/* ფილტრის საკონტროლო ელემენტის ვიზუალი. */
+.filter-div {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  padding: var(--space-1) var(--space-4);
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+  background-color: var(--color-surface-muted);
+  border: var(--border-transparent);
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-standard);
+}
+
+.filter-div:hover {
+  color: var(--color-text-primary);
+}
+
+.mobile-menu-panel a[aria-current="page"] {
+  color: var(--color-primary);
+  background-color: var(--color-surface-muted);
+}
+
+.filter-toggle__icon {
+  width: 14px;
+  height: 14px;
+}
+
+/* სასტუმროს ბარათი, hover მდგომარეობა და ბმულის სტილი. */
+.hotel-card {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  border: var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  transition:
+    transform var(--duration-medium) var(--ease-emphasized),
+    box-shadow var(--duration-medium) var(--ease-emphasized),
+    border-color var(--duration-medium) var(--ease-standard);
+}
+
+.hotel-card:hover {
+  border-color: var(--color-border-hover);
+  box-shadow: var(--shadow-card-hover);
+  transform: var(--motion-lift-card);
+}
+
+.hotel-card a {
+  display: block;
+  color: var(--color-text-primary);
+}
+
+/* ბარათის ფოტო და ზედა მარცხენა ვარსკვლავების ნიშანი. */
+.hotel-card-image {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: var(--radius-card-image) var(--radius-card-image)
+    var(--radius-none) var(--radius-none);
+}
+
+.hotel-card img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transform: var(--transform-scale-base);
+  transition: transform var(--duration-image) var(--ease-emphasized);
+}
+
+.hotel-card:hover img {
+  transform: var(--motion-image-hover);
+}
+
+.hotel-card-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 1;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  color: var(--color-star-filled);
+  background-color: var(--color-badge-overlay);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* ბარათის ტექსტური ნაწილი, შეფასება და ოთახების რაოდენობა. */
+.hotel-card-content {
+  padding: var(--space-4);
+}
+
+.hotel-card h3 {
+  margin-bottom: var(--space-4);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  line-height: var(--line-height-compact);
+}
+
+.hotel-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.hotel-card-footer > .star {
+  display: flex;
+  align-items: center;
+}
+
+.hotel-card-footer > .star > .star {
+  font-size: var(--font-size-md);
+}
+
+.star-num {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-subtle);
+}
+
+.hotel-card-footer .star-num {
+  margin-left: var(--space-1);
+}
+
+.hotel-card p {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  background: var(--color-surface-muted);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+}
+
+/* ტაბლეტზე ბარათები ორ სვეტად განლაგდება. */
+@media (max-width: 900px) {
+  .hotels {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ტელეფონზე ბანერი და ბარათების სია ერთ სვეტზე გადადის. */
+@media (max-width: 600px) {
+  .hero {
+    padding: var(--space-25vw) var(--space-5pct);
+  }
+
+  .hotel-listing {
+    padding-bottom: var(--space-12);
+  }
+
+  .hotels {
+    width: 90vw;
+    margin: var(--space-none) auto;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+    padding: var(--space-12) var(--space-none) var(--space-none);
+  }
+
+  .hotel-card-image {
+    aspect-ratio: unset;
+  }
+
+  .hotel-card img {
+    height: 12rem;
+  }
+}
+
+@media (max-width: 476px) {
+  .hotels {
+    width: 80vw;
+  }
+}

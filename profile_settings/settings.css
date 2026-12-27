@@ -1,0 +1,265 @@
+/* პაროლის პარამეტრებისა და ანგარიშის წაშლის სექციების ვერტიკალური განლაგება. */
+.settings-content {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--space-30px);
+}
+
+.settings-content .profile-actions {
+  padding: var(--space-none) var(--space-30px) var(--space-30px);
+}
+
+/* პაროლის ველები ფართო ეკრანებზე ორ სვეტად განლაგდება. */
+.profile-settings-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--space-6);
+  row-gap: var(--space-30px);
+}
+
+/* პაროლის ჩვენება/დამალვის ღილაკი ველის მარჯვენა მხარეს განთავსდება. */
+.profile-password-toggle {
+  position: absolute;
+  z-index: 2;
+  right: var(--space-14px);
+  display: flex;
+  width: 24px;
+  height: 24px;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-none);
+  border: var(--border-none);
+  color: var(--color-reservation-muted);
+  background: var(--color-transparent);
+}
+
+.profile-password-toggle svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* ანგარიშის წაშლასთან დაკავშირებული მოქმედებები გაფრთხილების ბლოკშია დაჯგუფებული. */
+.danger-zone {
+  overflow: hidden;
+  border: var(--border-danger);
+  border-radius: var(--radius-20px);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-reservation-card);
+}
+
+.danger-zone-heading {
+  display: flex;
+  min-height: 94px;
+  align-items: center;
+  gap: var(--space-14px);
+  padding: var(--space-5) var(--space-42px);
+  border-bottom: var(--border-danger);
+  background-color: var(--color-danger-surface);
+}
+
+.danger-zone-heading svg {
+  width: 26px;
+  height: 26px;
+  flex: 0 0 26px;
+  color: var(--color-danger);
+}
+
+.danger-zone-heading h2 {
+  color: var(--color-profile-heading);
+  font-size: var(--font-size-icon);
+  font-weight: var(--font-weight-bold);
+}
+
+.danger-zone-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-40px);
+  padding: var(--space-42px);
+}
+
+.delete-warning {
+  display: flex;
+  min-height: 104px;
+  align-items: center;
+  gap: var(--space-22px);
+  padding: var(--space-5) var(--space-30px);
+  border: var(--border-warning);
+  border-radius: var(--radius-3px);
+  background-color: var(--color-warning-surface);
+}
+
+.delete-warning > svg {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  color: var(--color-warning);
+}
+
+.delete-warning h3 {
+  margin-bottom: var(--space-2);
+  color: var(--color-profile-heading);
+  font-size: var(--font-size-22px);
+  font-weight: var(--font-weight-bold);
+}
+
+.delete-warning p,
+.delete-account-copy p {
+  color: var(--color-profile-secondary);
+  font-size: var(--font-size-lg);
+  line-height: var(--line-height-normal);
+}
+
+.delete-account-card {
+  display: flex;
+  min-height: 148px;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  padding: var(--space-28px);
+  border: var(--border-subtle);
+  border-radius: var(--radius-16px);
+  background-color: var(--color-surface-muted);
+}
+
+.delete-account-copy {
+  max-width: 680px;
+}
+
+.delete-account-copy h3 {
+  margin-bottom: var(--space-2);
+  color: var(--color-profile-heading);
+  font-size: var(--font-size-20px);
+  font-weight: var(--font-weight-bold);
+}
+
+.delete-account-button {
+  display: inline-flex;
+  min-width: 264px;
+  min-height: 56px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  padding: var(--space-none) var(--space-6);
+  border: var(--border-none);
+  border-radius: var(--radius-4px);
+  color: var(--color-surface);
+  background-color: var(--color-danger);
+  font-family: inherit;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  cursor: pointer;
+  transition: background-color var(--duration-interaction) var(--ease-standard);
+}
+
+.delete-account-button:hover {
+  background-color: var(--color-danger-hover);
+}
+
+.delete-account-button svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* მცირე ეკრანზე წაშლის ღილაკს სრული სიგანე მიენიჭება. */
+@media (max-width: 900px) {
+  .danger-zone-heading {
+    padding-right: var(--space-30px);
+    padding-left: var(--space-30px);
+  }
+
+  .danger-zone-body {
+    padding: var(--space-30px);
+  }
+
+  .delete-account-card {
+    flex-direction: column;
+    align-items: stretch;
+    padding: var(--space-6);
+  }
+
+  .delete-account-button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 700px) {
+  .settings-content {
+    gap: var(--space-5);
+  }
+
+  .settings-content .profile-actions {
+    padding: var(--space-none) var(--space-22px) var(--space-22px);
+  }
+
+  .danger-zone-heading {
+    min-height: 72px;
+    padding: var(--space-18px) var(--space-22px);
+  }
+
+  .danger-zone-body {
+    gap: var(--space-6);
+    padding: var(--space-22px);
+  }
+
+  .delete-warning {
+    align-items: flex-start;
+    gap: var(--space-14px);
+    padding: var(--space-18px);
+  }
+
+  .delete-warning > svg {
+    width: 28px;
+    height: 28px;
+    flex-basis: 28px;
+  }
+
+  .delete-account-card {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-5);
+    padding: var(--space-5);
+  }
+
+  .delete-account-button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 840px) {
+  .profile-settings-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .settings-content .profile-actions {
+    padding: var(--space-none) var(--space-4) var(--space-4);
+  }
+
+  .danger-zone-heading {
+    padding-right: var(--space-4);
+    padding-left: var(--space-4);
+  }
+
+  .danger-zone-body {
+    padding: var(--space-4);
+  }
+
+  .delete-warning p,
+  .delete-account-copy p {
+    font-size: var(--font-size-15px);
+  }
+
+  .delete-warning h3,
+  .delete-account-copy h3 {
+    font-size: var(--font-size-lg);
+  }
+}
+
+@media (max-width: 400px) {
+  .delete-account-button {
+    min-width: 0;
+  }
+}

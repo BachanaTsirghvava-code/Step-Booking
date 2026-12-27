@@ -1,0 +1,450 @@
+.review-login,
+.booking-login {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: var(--border-none);
+  border-radius: var(--radius-md);
+  color: var(--color-surface);
+  background-color: var(--color-primary);
+  font-family: var(--font-family-ui);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  text-align: center;
+  text-decoration: none;
+}
+
+/* ოთახის ფოტოებისა და მინიატურების განლაგება. */
+.room-page {
+  width: min(94%, 77rem);
+  margin: var(--space-none) auto;
+  padding-top: var(--space-104px);
+}
+
+.room-gallery {
+  display: grid;
+  height: clamp(280px, 31vw, 483px);
+  grid-template-columns: minmax(0, 1fr) 116px;
+  gap: var(--space-2-5);
+}
+
+.room-gallery-main {
+  min-width: 0;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-gallery-surface);
+}
+
+.gallery-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.room-gallery-thumbnails {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-2);
+}
+
+.room-gallery-thumb {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+.room-gallery-thumb:hover {
+  outline: var(--outline-gallery-focus);
+  outline-offset: var(--outline-gallery-offset-inset);
+}
+
+.room-gallery-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ოთახის მონაცემები მარცხნივ და დაჯავშნის ბარათი მარჯვნივ. */
+.room-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  align-items: start;
+  gap: var(--space-8);
+  margin-top: var(--space-8);
+  padding-bottom: var(--space-12);
+}
+
+.room-details {
+  min-width: 0;
+}
+
+.room-back-link {
+  display: inline-block;
+  margin-bottom: var(--space-6);
+  color: var(--color-primary);
+  font-size: var(--font-size-sm);
+  text-decoration: none;
+}
+
+.room-back-link:hover {
+    opacity: .8;
+}
+
+.room-title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.room-title-row h1 {
+  margin: var(--space-none);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-detail-title-max);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-compact);
+}
+
+.room-number {
+  margin-top: var(--space-2);
+  color: var(--color-text-subtle);
+  font-size: var(--font-size-xs);
+}
+
+.room-availability {
+  margin-top: var(--space-1);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  color: var(--color-success);
+  background-color: var(--color-success-overlay);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.room-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+  min-height: 88px;
+  margin-top: var(--space-6);
+  padding: var(--space-6);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-muted);
+}
+
+.room-stat {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.room-stat-label {
+  color: var(--color-text-subtle);
+  font-size: var(--font-size-xs);
+  text-transform: var(--text-transform-uppercase);
+}
+
+.room-stat strong,
+.room-rating strong {
+  color: var(--color-text-primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+}
+
+.room-rating,
+.room-rating-stars {
+  display: inline-flex;
+  align-items: center;
+}
+
+.room-rating {
+  gap: var(--space-1);
+}
+
+.room-rating-stars {
+  gap: var(--space-1px);
+  white-space: nowrap;
+}
+
+.room-rating-stars .star {
+  font-size: var(--font-size-sm);
+}
+
+/* ოთახის მახასიათებლების სია. */
+.room-specifications {
+  margin-top: var(--space-8);
+}
+
+.room-specifications h2,
+.guest-reviews h2 {
+  margin: var(--space-none);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+}
+
+.specification-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+.specification-row {
+  display: flex;
+  min-height: 38px;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface-muted);
+  font-size: var(--font-size-sm);
+}
+
+.specification-row dt {
+  color: var(--color-text-secondary);
+}
+
+.specification-row dd {
+  margin: var(--space-none);
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-bold);
+  text-align: right;
+}
+
+/* სტუმრების შეფასებები და ავტორების ინფორმაცია. */
+.guest-reviews {
+  margin-top: var(--space-8);
+}
+
+.reviews-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.review-login {
+  min-height: 36px;
+  padding: var(--space-none) var(--space-4);
+  transition:
+    background-color var(--duration-standard) var(--ease-emphasized),
+    box-shadow var(--duration-standard) var(--ease-emphasized);
+}
+
+.review-login:hover {
+  background-color: var(--color-primary-hover);
+  box-shadow: var(--shadow-button-hover);
+}
+
+.review-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.review-card {
+  display: flex;
+  min-height: 90px;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border: var(--border-subtle);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  transition:
+    border-color var(--duration-medium) var(--ease-standard),
+    box-shadow var(--duration-medium) var(--ease-standard);
+}
+
+.review-card:hover {
+  border-color: var(--color-border-hover);
+  box-shadow: var(--shadow-card);
+}
+
+.review-author {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.review-avatar {
+  display: flex;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-circle);
+  color: var(--color-text-secondary);
+  background-color: var(--color-gallery-surface);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+}
+
+.review-author div {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.review-author strong {
+  color: var(--color-text-primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.review-author time {
+  color: var(--color-text-subtle);
+  font-size: var(--font-size-xs);
+}
+
+.review-rating {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.review-rating strong {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+}
+
+/* ფასისა და შესვლის ბმულის ბარათი. */
+.room-booking-card {
+  position: sticky;
+  top: 96px;
+  padding: var(--space-8);
+  border: var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.booking-price {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-1);
+  margin-bottom: var(--space-6);
+}
+
+.booking-price strong {
+  color: var(--color-text-primary);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+}
+
+.booking-price span {
+  color: var(--color-text-subtle);
+  font-size: var(--font-size-xs);
+}
+
+.booking-login {
+  width: 100%;
+  min-height: 52px;
+  transition:
+    background-color var(--duration-standard) var(--ease-emphasized),
+    box-shadow var(--duration-standard) var(--ease-emphasized);
+}
+
+.booking-login:hover {
+  background-color: var(--color-primary-hover);
+  box-shadow: var(--shadow-button-hover);
+}
+
+/* ვიწრო ეკრანებზე კონტენტი ერთ სვეტზე გადადის. */
+@media (max-width: 900px) {
+  .room-layout {
+    grid-template-columns: minmax(0, 1fr) 280px;
+    gap: var(--space-6);
+  }
+
+  .room-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .room-gallery {
+    height: auto;
+    grid-template-columns: 1fr;
+  }
+
+  .room-gallery-main {
+    aspect-ratio: 16 / 10;
+  }
+
+  .room-gallery-thumbnails {
+    flex-direction: row;
+  }
+
+  .room-gallery-thumb {
+    width: calc((100% - var(--space-4)) / 3);
+  }
+
+  .room-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .room-title-row {
+    flex-wrap: wrap;
+  }
+
+  .room-booking-card {
+    position: static;
+    padding: var(--space-6);
+  }
+}
+
+@media (max-width: 480px) {
+  .room-page {
+    width: 90%;
+  }
+
+  .room-layout {
+    margin-top: var(--space-6);
+  }
+
+  .room-title-row h1 {
+    font-size: clamp(
+      var(--font-size-room-title-min),
+      var(--font-size-room-title-fluid),
+      var(--font-size-detail-title-max)
+    );
+  }
+
+  .room-stats {
+    gap: var(--space-3);
+    padding: var(--space-4);
+  }
+
+  .specification-row {
+    align-items: flex-start;
+  }
+
+  .specification-row dd {
+    max-width: 65%;
+    overflow-wrap: anywhere;
+  }
+  
+  .review-card {
+    flex-wrap: wrap;
+    padding: var(--space-3);
+  }
+
+  .review-rating {
+    margin-left: auto;
+  }
+}

@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="ka">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hotels</title>
+    <link rel="stylesheet" href="../shared/shared.css" />
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="./hotels.css" />
+  </head>
+  <body>
+    <!-- მთავარი გვერდის მსგავსად გამოყენებული საერთო სათაური. -->
+    <header class="site-header">
+      <nav class="site-navigation">
+        <a class="brand" href="../index.html">
+          <svg
+            class="brand-icon"
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+          </svg>
+          <h2 class="header-h2">STEP BOOKING</h2>
+        </a>
+        <div class="sign-in-link-div">
+          <a class="sign-in-link" href="../profile/profile.html"> BT </a>
+        </div>
+        <details class="mobile-menu">
+          <summary class="menu-button" aria-label="Toggle navigation menu">
+            ☰
+          </summary>
+          <div class="mobile-menu-panel">
+            <a href="../index.html" aria-current="page">Main</a>
+            <a href="../rooms/rooms.html">Rooms</a>
+            <a href="../profile/profile.html">Profile</a>
+            <a href="../reservations/reservations.html">Reservations</a>
+            <a href="../profile_settings/settings.html">Settings</a>
+            <a href="../registration/registration.html">Log out</a>
+          </div>
+        </details>
+      </nav>
+    </header>
+    <main>
+      <!-- სასტუმროს მთავარი ფოტო და დამატებითი ფოტოების გალერეა. -->
+      <section class="detail-hero">
+        <div class="detail-hero-main">
+          <img
+            src="../images/1.avif"
+            alt="Lopota Lake Resort &amp; Spa"
+            width="1600"
+            height="1000"
+            loading="lazy"
+          />
+        </div>
+        <div class="detail-gallery">
+          <button
+            class="gallery-button"
+            type="button"
+            aria-label="View Lopota Lake Resort &amp; Spa photo"
+          >
+            <img
+              src="../images/hotel2.avif"
+              alt="Lopota Lake Resort &amp; Spa"
+              width="1600"
+              height="1000"
+              loading="lazy"
+              class="img-hover"
+            />
+          </button>
+          <button
+            class="gallery-button"
+            type="button"
+            aria-label="View hotel interior photo"
+          >
+            <img
+              src="../images/hotel3.avif"
+              alt="Hotel interior"
+              width="1600"
+              height="1000"
+              loading="lazy"
+              class="img-hover"
+            />
+          </button>
+          <button
+            class="gallery-button"
+            type="button"
+            aria-label="View hotel exterior photo"
+          >
+            <img
+              src="../images/hotel4.avif"
+              alt="Hotel exterior"
+              width="1600"
+              height="1000"
+              loading="lazy"
+              class="img-hover"
+            />
+          </button>
+        </div>
+      </section>
+
+      <!-- სასტუმროს მისამართი, შეფასება, აღწერა და საკონტაქტო მონაცემები. -->
+      <section class="detail-content">
+        <section class="detail-info">
+          <div class="detail-info-main">
+            <span class="hotel-type-badge">5 ★ Hotel</span>
+            <h1>Lopota Lake Resort &amp; Spa</h1>
+            <p class="location">
+              Kvareli, Georgia, Kakheti, Lopota Lake, Napareuli, 4500
+            </p>
+            <div class="detail-rating-row">
+              <div class="rating-review-group">
+                <div class="star-div">
+                  <span class="star star--filled">★</span>
+                  <span class="star star--filled">★</span>
+                  <span class="star star--filled">★</span>
+                  <span class="star">★</span>
+                  <span class="star">★</span>
+                  <span class="star-num">3.8</span>
+                </div>
+                <span class="rev-num">(15 reviews)</span>
+              </div>
+              <div class="room-num">
+                <span class="room-count-number">6</span>
+                <span class="room-count-label">rooms</span>
+              </div>
+            </div>
+            <div class="description">
+              <p>
+                A sprawling luxury resort on the shores of Lopota Lake in the
+                Kakheti wine region. Features private beach access, water
+                sports, a world-class spa, and multiple gourmet restaurants
+                surrounded by Georgia's most famous vineyards.
+              </p>
+            </div>
+          </div>
+          <!-- საკონტაქტო ინფორმაციის ცალკე პანელი. -->
+          <aside>
+            <h3 class="contact-h3">Contact</h3>
+            <p class="tel">📞 +995 355 27 00 00</p>
+            <p class="mail">✉️ reservation@lopota.ge</p>
+          </aside>
+        </section>
+
+        <!-- გვერდის ოთახებისა და შეფასებების ნავიგაციის ბმულები. -->
+        <nav class="tabs" aria-label="Hotel sections">
+          <a class="tab-link is-active" href="#rooms" aria-current="page">
+            Rooms (6)
+          </a>
+          <a class="tab-link" href="#reviews">Reviews (15)</a>
+        </nav>
+
+        <!-- ოთახების ფილტრების ღილაკი. -->
+        <section class="room-filters">
+          <button class="room-filters__toggle" type="button">
+            <svg
+              aria-hidden="true"
+              focusable="false"
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
+              <path d="M4 6h16M7 12h10M10 18h4" />
+            </svg>
+            <span>Filters</span>
+          </button>
+        </section>
+
+        <!-- ოთახების ბარათები ორიგინალის grid განლაგებით. -->
+        <section class="rooms-grid" id="rooms">
+          <article class="room-card">
+            <a class="room-card-link" href="../rooms/rooms.html">
+              <div class="room-card-image">
+                <img
+                  src="../images/room1.avif"
+                  alt="Accessible"
+                  width="1000"
+                  height="667"
+                  loading="lazy"
+                />
+                <span class="room-status">Available</span>
+              </div>
+              <div class="room-card-content">
+                <div class="room-card-heading">
+                  <h3>Accessible</h3>
+                  <span class="room-code">#VIP01</span>
+                </div>
+                <div class="room-card-features">
+                  <span class="room-feature">
+                    <svg aria-hidden="true" viewBox="0 0 24 24">
+                      <circle cx="12" cy="7" r="4" />
+                      <path d="M4.5 21a7.5 7.5 0 0 1 15 0z" />
+                    </svg>
+                    6
+                  </span>
+                  <span class="room-feature">
+                    <svg aria-hidden="true" viewBox="0 0 24 24">
+                      <path
+                        d="M3 18V6h2v7h14a2 2 0 0 1 2 2v3h-2v-2H5v2H3Zm4-7V8a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3H7Zm9 0V8h2a3 3 0 0 1 3 3h-5Z"
+                      />
+                    </svg>
+                    3
+                  </span>
+                  <span class="room-stars" aria-label="2 out of 5 stars">
+                    <span class="is-filled">★</span
+                    ><span class="is-filled">★</span><span>★</span><span>★</span
+                    ><span>★</span>
+                  </span>
+                </div>
+                <div class="room-price">
+                  <strong>$1,200</strong>
+                  <span>/ night</span>
+                </div>
+              </div>
+            </a>
+            <a
+              class="room-book-button"
+              href="https://booking.stepacademy.ge/booking/60"
+              >Book Now</a
+            >
+          </article>
+
+          <article class="room-card">
+            <a class="room-card-link" href="../rooms/rooms.html">
+              <div class="room-card-image">
+                <img
+                  src="../images/room2.avif"
+                  alt="Penthouse"
+                  width="1000"
+                  height="667"
+                  loading="lazy"
+                />
+                <span class="room-status">Available</span>
+              </div>
+              <div class="room-card-content">
+                <div class="room-card-heading">
+                  <h3>Penthouse</h3>
+                  <span class="room-code">#V20</span>
+                </div>
+                <div class="room-card-features">
+                  <span class="room-feature">
+                    <svg aria-hidden="true" viewBox="0 0 24 24">
+                      <circle cx="12" cy="7" r="4" />
+                      <path d="M4.5 21a7.5 7.5 0 0 1 15 0z" />
+                    </svg>
+                    4
+                  </span>
+                  <span class="room-feature">
+                    <svg aria-hidden="true" viewBox="0 0 24 24">
+                      <path
+                        d="M3 18V6h2v7h14a2 2 0 0 1 2 2v3h-2v-2H5v2H3Zm4-7V8a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3H7Zm9 0V8h2a3 3 0 0 1 3 3h-5Z"
+                      />
+                    </svg>
+                    2
+                  </span>
+                  <span class="room-stars" aria-label="3 out of 5 stars">
+                    <span class="is-filled">★</span
+                    ><span class="is-filled">★</span
+                    ><span class="is-filled">★</span><span>★</span
+                    ><span>★</span>
+                  </span>
+                </div>
+                <div class="room-price">
+                  <strong>$560</strong>
+                  <span>/ night</span>
+                </div>
+              </div>
+            </a>
+            <a
+              class="room-book-button"
+              href="https://booking.stepacademy.ge/booking/59"
+              >Book Now</a
+            >
+          </article>
+
+          <article class="room-card">
+            <a class="room-card-link" href="../rooms/rooms.html">
+              <div class="room-card-image">
+                <img
+                  src="../images/room3.avif"
+                  alt="FamilySuite"
+                  width="1000"
+                  height="667"
+                  loading="lazy"
+                />
+                <span class="room-status">Available</span>
+              </div>
+              <div class="room-card-content">
+                <div class="room-card-heading">
+                  <h3>FamilySuite</h3>
+                  <span class="room-code">#V11</span>
+                </div>
+                <div class="room-card-features">
+                  <span class="room-feature">
+                    <svg aria-hidden="true" viewBox="0 0 24 24">
+                      <circle cx="12" cy="7" r="4" />
+                      <path d="M4.5 21a7.5 7.5 0 0 1 15 0z" />
+                    </svg>
+                    2
+                  </span>
+                  <span class="room-feature">
+                    <svg aria-hidden="true" viewBox="0 0 24 24">
+                      <path
+                        d="M3 18V6h2v7h14a2 2 0 0 1 2 2v3h-2v-2H5v2H3Zm4-7V8a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3H7Zm9 0V8h2a3 3 0 0 1 3 3h-5Z"
+                      />
+                    </svg>
+                    1
+                  </span>
+                  <span class="room-stars" aria-label="1 out of 5 stars">
+                    <span class="is-filled">★</span><span>★</span><span>★</span
+                    ><span>★</span><span>★</span>
+                  </span>
+                </div>
+                <div class="room-price">
+                  <strong>$380</strong>
+                  <span>/ night</span>
+                </div>
+              </div>
+            </a>
+            <a
+              class="room-book-button"
+              href="https://booking.stepacademy.ge/booking/58"
+              >Book Now</a
+            >
+          </article>
+
+          <article class="room-card">
+            <a class="room-card-link" href="../rooms/rooms.html">
+              <div class="room-card-image">
+                <img
+                  src="../images/room4.avif"
+                  alt="FamilySuite"
+                  width="1000"
+                  height="667"
+                  loading="lazy"
+                />
+                <span class="room-status">Available</span>
+              </div>
+              <div class="room-card-content">
+                <div class="room-card-heading">
+                  <h3>FamilySuite</h3>
+                  <span class="room-code">#V10</span>
+                </div>
+                <div class="room-card-features">
+                  <span class="room-feature">
+                    <svg aria-hidden="true" viewBox="0 0 24 24">
+                      <circle cx="12" cy="7" r="4" />
+                      <path d="M4.5 21a7.5 7.5 0 0 1 15 0z" />
+                    </svg>
+                    2
+                  </span>
+                  <span class="room-feature">
+                    <svg aria-hidden="true" viewBox="0 0 24 24">
+                      <path
+                        d="M3 18V6h2v7h14a2 2 0 0 1 2 2v3h-2v-2H5v2H3Zm4-7V8a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3H7Zm9 0V8h2a3 3 0 0 1 3 3h-5Z"
+                      />
+                    </svg>
+                    1
+                  </span>
+                  <span class="room-stars" aria-label="2 out of 5 stars">
+                    <span class="is-filled">★</span
+                    ><span class="is-filled">★</span><span>★</span><span>★</span
+                    ><span>★</span>
+                  </span>
+                </div>
+                <div class="room-price">
+                  <strong>$380</strong>
+                  <span>/ night</span>
+                </div>
+              </div>
+            </a>
+            <a
+              class="room-book-button"
+              href="https://booking.stepacademy.ge/booking/57"
+              >Book Now</a
+            >
+          </article>
+
+          <article class="room-card">
+            <a class="room-card-link" href="../rooms/rooms.html">
+              <div class="room-card-image">
+                <img
+                  src="../images/room5.avif"
+                  alt="Deluxe"
+                  width="1000"
+                  height="667"
+                  loading="lazy"
+                />
+                <span class="room-status">Available</span>
+              </div>
+              <div class="room-card-content">
+                <div class="room-card-heading">
+                  <h3>Deluxe</h3>
+                  <span class="room-code">#V02</span>
+                </div>
+                <div class="room-card-features">
+                  <span class="room-feature">
+                    <svg aria-hidden="true" viewBox="0 0 24 24">
+                      <circle cx="12" cy="7" r="4" />
+                      <path d="M4.5 21a7.5 7.5 0 0 1 15 0z" />
+                    </svg>
+                    2
+                  </span>
+                  <span class="room-feature">
+                    <svg aria-hidden="true" viewBox="0 0 24 24">
+                      <path
+                        d="M3 18V6h2v7h14a2 2 0 0 1 2 2v3h-2v-2H5v2H3Zm4-7V8a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3H7Zm9 0V8h2a3 3 0 0 1 3 3h-5Z"
+                      />
+                    </svg>
+                    1
+                  </span>
+                  <span class="room-stars" aria-label="3 out of 5 stars">
+                    <span class="is-filled">★</span
+                    ><span class="is-filled">★</span
+                    ><span class="is-filled">★</span><span>★</span
+                    ><span>★</span>
+                  </span>
+                </div>
+                <div class="room-price">
+                  <strong>$250</strong>
+                  <span>/ night</span>
+                </div>
+              </div>
+            </a>
+            <a
+              class="room-book-button"
+              href="https://booking.stepacademy.ge/booking/56"
+              >Book Now</a
+            >
+          </article>
+
+          <article class="room-card">
+            <a class="room-card-link" href="../rooms/rooms.html">
+              <div class="room-card-image">
+                <img
+                  src="../images/room6.avif"
+                  alt="Deluxe"
+                  width="1000"
+                  height="667"
+                  loading="lazy"
+                />
+                <span class="room-status">Available</span>
+              </div>
+              <div class="room-card-content">
+                <div class="room-card-heading">
+                  <h3>Deluxe</h3>
+                  <span class="room-code">#V01</span>
+                </div>
+                <div class="room-card-features">
+                  <span class="room-feature">
+                    <svg aria-hidden="true" viewBox="0 0 24 24">
+                      <circle cx="12" cy="7" r="4" />
+                      <path d="M4.5 21a7.5 7.5 0 0 1 15 0z" />
+                    </svg>
+                    2
+                  </span>
+                  <span class="room-feature">
+                    <svg aria-hidden="true" viewBox="0 0 24 24">
+                      <path
+                        d="M3 18V6h2v7h14a2 2 0 0 1 2 2v3h-2v-2H5v2H3Zm4-7V8a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3H7Zm9 0V8h2a3 3 0 0 1 3 3h-5Z"
+                      />
+                    </svg>
+                    1
+                  </span>
+                  <span class="room-stars" aria-label="2 out of 5 stars">
+                    <span class="is-filled">★</span
+                    ><span class="is-filled">★</span><span>★</span><span>★</span
+                    ><span>★</span>
+                  </span>
+                </div>
+                <div class="room-price">
+                  <strong>$250</strong>
+                  <span>/ night</span>
+                </div>
+              </div>
+            </a>
+            <a
+              class="room-book-button"
+              href="https://booking.stepacademy.ge/booking/55"
+              >Book Now</a
+            >
+          </article>
+        </section>
+      </section>
+    </main>
+    <!-- გვერდის ქვედა ნაწილი და STEP Academy-ს ბმული. -->
+    <footer>
+      <a href="https://ge.itstep.org/"> Created by it step academy georgia </a>
+    </footer>
+  </body>
+</html>

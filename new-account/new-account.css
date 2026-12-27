@@ -1,0 +1,178 @@
+/* რეგისტრაციის გვერდის ბრენდის წარდგენა და ბადისებრი ფონი. */
+.brand-panel {
+  padding: var(--space-8) clamp(var(--space-36px), var(--space-7vw), var(--space-104px));
+  background-color: var(--color-auth-panel-background);
+  background-image:
+    linear-gradient(var(--color-auth-grid-line) 1px, var(--color-transparent) 1px),
+    linear-gradient(90deg, var(--color-auth-grid-line) 1px, var(--color-transparent) 1px),
+    radial-gradient(
+      ellipse at 50% 45%,
+      var(--color-auth-glow-reset),
+      var(--color-transparent) 60%
+    );
+  background-size:
+    48px 48px,
+    48px 48px,
+    auto;
+  background-position:
+    0 18px,
+    0 0,
+    center;
+}
+
+.brand-symbol {
+  background: var(--color-auth-accent);
+  box-shadow: var(--shadow-auth-symbol-soft);
+}
+
+/* STEP ბრენდის სათაური და განმარტებითი ტექსტი. */
+.brand-message h1 {
+  margin: var(--space-none) var(--space-none) var(--space-22px);
+  color: var(--color-surface);
+  font-size: var(--font-size-48px);
+  font-weight: var(--font-weight-extrabold);
+  letter-spacing: var(--letter-spacing-brand);
+  line-height: var(--line-height-tight);
+  white-space: nowrap;
+}
+
+.brand-description {
+  max-width: 475px;
+  margin: var(--space-none) auto;
+  color: var(--color-auth-muted-soft);
+  font-size: var(--font-size-lg);
+  line-height: var(--line-height-brand);
+}
+
+/* ახალი მომხმარებლის რეგისტრაციის ფორმის ძირითადი პანელი. */
+.form-panel {
+  padding: var(--space-56px) clamp(var(--space-6), var(--space-4-8vw), var(--space-72px));
+}
+
+.form-content {
+  width: min(550px, 100%);
+}
+
+.form-content h2 {
+  margin: var(--space-none);
+  color: var(--color-heading-dark);
+  font-size: clamp(var(--font-size-26px), var(--font-size-signup-heading-fluid), var(--font-size-32px));
+  font-weight: var(--font-weight-750);
+  letter-spacing: var(--letter-spacing-heading);
+  line-height: var(--line-height-title);
+}
+
+.form-description {
+  max-width: 520px;
+  margin: var(--space-3) auto var(--space-36px);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-15px);
+  line-height: var(--line-height-copy);
+}
+
+/* სახელის, ელფოსტისა და პაროლის ველების დაშორება და სვეტებად განლაგება. */
+.account-fields {
+  display: grid;
+  gap: var(--space-15px);
+}
+
+.name-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-15px);
+}
+
+.input-wrap {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  height: 50px;
+  align-items: center;
+}
+
+.input-wrap > svg {
+  position: absolute;
+  left: var(--space-15px);
+  width: 17px;
+  height: 17px;
+  color: var(--color-auth-input-icon);
+  pointer-events: none;
+}
+
+.input-wrap input {
+  width: 100%;
+  height: 50px;
+  padding: var(--space-none) var(--space-14px) var(--space-none) var(--space-46px);
+  border: var(--border-input);
+  border-radius: var(--radius-7px);
+  outline: var(--outline-none);
+  color: var(--color-auth-input-text);
+  background: var(--color-auth-input-surface);
+  font-size: var(--font-size-md);
+}
+
+.password-field {
+  margin-top: var(--space-1);
+}
+
+/* რეგისტრაციის მთავარი ღილაკი და შესვლის გვერდის ბმული. */
+.create-account-button {
+  display: flex;
+  width: 100%;
+  min-height: 58px;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-top: var(--space-40px);
+  border: var(--border-none);
+  border-radius: var(--radius-7px);
+  color: var(--color-surface);
+  background: var(--color-auth-accent);
+  box-shadow: var(--shadow-auth-button-strong);
+  cursor: pointer;
+  font-size: var(--font-size-15px);
+  font-weight: var(--font-weight-bold);
+}
+
+.create-account-button:focus-visible,
+.sign-in-prompt a:focus-visible {
+  outline: var(--outline-focus);
+  outline-offset: var(--space-2px);
+}
+
+.sign-in-prompt {
+  margin: var(--space-29px) var(--space-none) var(--space-none);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-copy);
+}
+
+.sign-in-prompt a {
+  color: var(--color-auth-accent);
+  font-weight: var(--font-weight-bold);
+}
+
+/* მცირე ეკრანზე ფორმის გვერდითი დაშორებები მცირდება. */
+@media (max-width: 700px) {
+  .form-panel {
+    padding: var(--space-40px) var(--space-6);
+  }
+
+  .form-content {
+    width: min(550px, 100%);
+  }
+}
+
+@media (max-width: 560px) {
+  .name-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .password-field {
+    margin-top: var(--space-none);
+  }
+
+  .create-account-button {
+    margin-top: var(--space-30px);
+  }
+}

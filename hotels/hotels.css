@@ -1,0 +1,521 @@
+/* დეტალების გვერდის ზედა დაშორება ფიქსირებული სათაურის ქვემოთ. */
+main {
+  padding-top: var(--space-header-offset);
+}
+
+/* სასტუმროს მთავარი ფოტო და დამატებითი ფოტოების გალერეა. */
+.detail-hero {
+  width: min(94%, 77rem);
+  margin: var(--space-8) auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 120px;
+  gap: var(--space-2-5);
+  height: clamp(264px, 34vw, 480px);
+}
+
+.detail-hero-main {
+  min-width: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-gallery-surface);
+}
+
+/* სურათები ავსებს გალერეის სვეტებს და ინარჩუნებს დამრგვალებულ კუთხეებს. */
+.detail-hero img {
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-lg);
+  object-fit: cover;
+}
+
+.detail-hero-main img {
+  object-fit: contain;
+  border-radius: var(--radius-none);
+}
+
+.detail-gallery {
+  width: 116px;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.gallery-button {
+  width: 100%;
+  height: auto;
+  min-width: 0;
+  min-height: 0;
+  flex: 1;
+  padding: var(--space-none);
+  border: var(--border-gallery);
+  border-radius: var(--radius-md);
+  background: var(--color-transparent);
+  cursor: pointer;
+}
+
+.gallery-button:focus-visible {
+  outline: var(--outline-gallery-focus);
+  outline-offset: var(--outline-gallery-offset);
+}
+
+.detail-gallery img {
+  min-width: 0;
+}
+
+.detail-content {
+  width: min(94%, 77rem);
+  margin: var(--space-none) auto var(--space-16);
+}
+
+/* დამატებითი ფოტოს hover მდგომარეობა. */
+.img-hover:hover {
+  border: var(--border-primary-strong);
+}
+
+/* სასტუმროს ტექსტისა და საკონტაქტო პანელის განლაგება. */
+.detail-info {
+  width: 100%;
+  padding: var(--space-none) var(--space-none) var(--space-6);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 240px;
+  gap: var(--space-8);
+  align-items: start;
+}
+
+.detail-info-main {
+  min-width: 0;
+}
+
+.hotel-type-badge {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  margin-bottom: var(--space-3);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  color: var(--color-star-filled);
+  background-color: var(--color-rating-badge-surface);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* სათაურის ტიპოგრაფია და სასტუმროს მისამართი. */
+h1 {
+  margin-bottom: var(--space-4);
+  font-size: clamp(
+    var(--font-size-detail-title-min),
+    var(--font-size-detail-title-fluid),
+    var(--font-size-detail-title-max)
+  );
+  font-weight: var(--font-weight-bold);
+}
+
+.location {
+  margin-bottom: var(--space-4);
+}
+
+p {
+  font-size: var(--font-size-base);
+}
+
+/* სასტუმროს შეფასება, მიმოხილვები და ოთახების რაოდენობა. */
+.star-div {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin: var(--space-none);
+}
+
+.star-num {
+  color: var(--color-text-primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.rev-num {
+  margin: var(--space-none);
+  color: var(--color-text-subtle);
+  font-size: var(--font-size-sm);
+}
+
+.detail-rating-row,
+.rating-review-group {
+  display: flex;
+  align-items: center;
+}
+
+.detail-rating-row {
+  justify-content: flex-start;
+  gap: var(--space-6);
+  margin-bottom: var(--space-6);
+}
+
+.rating-review-group {
+  gap: var(--space-3);
+}
+
+.room-num {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin: var(--space-none);
+  font-size: var(--font-size-sm);
+}
+
+.room-count-number {
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+.room-count-label {
+  color: var(--color-text-subtle);
+}
+
+/* სასტუმროს აღწერის სიგანე და საკონტაქტო ბლოკის იერი. */
+.description {
+  max-width: 640px;
+}
+
+.description p {
+  margin: var(--space-none);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-description);
+}
+
+aside {
+  background-color: var(--color-surface-muted);
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  min-width: 240px;
+  align-self: flex-start;
+}
+
+/* კონტაქტის სათაურისა და საკონტაქტო ველების ტექსტი. */
+.contact-h3 {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-2);
+}
+
+.tel,
+.mail {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-1);
+}
+
+/* ოთახებისა და მიმოხილვების ჩანართები. */
+.tabs {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  margin-top: var(--space-3);
+  padding: var(--space-none);
+  border-bottom: var(--border-subtle);
+}
+
+.tab-link {
+  position: relative;
+  display: inline-flex;
+  min-width: 122px;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4) var(--space-6);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+
+.tab-link.is-active {
+  color: var(--color-primary);
+}
+
+.tab-link:hover {
+  color: var(--color-text-primary);
+}
+
+.tab-link.is-active::after {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  background-color: var(--color-primary);
+  content: "";
+}
+
+a {
+  color: var(--color-primary);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* ოთახების ფილტრის ზოლი და ღილაკის იერი. */
+.room-filters {
+  width: 100%;
+  padding: var(--space-8) var(--space-none);
+}
+
+.room-filters__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  padding: var(--space-1-5) var(--space-2-5);
+  border: var(--border-subtle);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-secondary);
+  background-color: var(--color-surface);
+  font-family: var(--font-family-ui);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-1);
+  cursor: pointer;
+  transition:
+    color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard);
+}
+
+.room-filters__toggle:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+/* ოთახების ბარათების ოთხსვეტიანი ბადე. */
+.rooms-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-6);
+}
+
+.room-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  transition:
+    transform var(--duration-medium) var(--ease-emphasized),
+    box-shadow var(--duration-medium) var(--ease-emphasized),
+    border-color var(--duration-medium) var(--ease-standard);
+}
+
+.room-card:hover {
+  border-color: var(--color-border-hover);
+  box-shadow: var(--shadow-card-hover);
+  transform: var(--motion-lift-card);
+}
+
+.room-card-link {
+  display: block;
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  text-decoration: none;
+}
+
+.room-card-image {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.room-card-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: var(--transform-scale-base);
+  transition: transform var(--duration-image) var(--ease-emphasized);
+}
+
+.room-card:hover .room-card-image img {
+  transform: var(--motion-image-hover);
+}
+
+.room-status {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  color: var(--color-surface);
+  background-color: var(--color-success);
+  font-size: var(--font-size-12px);
+  font-weight: var(--font-weight-bold);
+}
+
+.room-card-content {
+  padding: var(--space-4) var(--space-4) var(--space-3);
+}
+
+.room-card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.room-card h3 {
+  min-width: 0;
+  margin: var(--space-none);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-bold);
+}
+
+.room-code {
+  padding: var(--space-2px) var(--space-1);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-subtle);
+  background-color: var(--color-surface-muted);
+  font-size: var(--font-size-xs);
+  white-space: nowrap;
+}
+
+.room-card-features {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.room-feature {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.room-feature svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+
+.room-stars {
+  display: inline-flex;
+  color: var(--color-star);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-1);
+}
+
+.room-stars .is-filled {
+  color: var(--color-star-filled);
+}
+
+.room-price {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-1);
+}
+
+.room-price strong {
+  color: var(--color-text-primary);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+}
+
+.room-price span {
+  color: var(--color-text-subtle);
+  font-size: var(--font-size-xs);
+}
+
+.room-book-button {
+  display: flex;
+  width: calc(100% - var(--space-8));
+  align-items: center;
+  justify-content: center;
+  margin: var(--space-none) var(--space-4) var(--space-4);
+  padding: var(--space-2-5) var(--space-3);
+  border: var(--border-none);
+  border-radius: var(--radius-md);
+  color: var(--color-surface);
+  background-color: var(--color-primary);
+  font-family: var(--font-family-ui);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-compact);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-standard) var(--ease-emphasized),
+    box-shadow var(--duration-standard) var(--ease-emphasized);
+}
+
+.room-book-button:hover {
+  background-color: var(--color-primary-hover);
+  box-shadow: var(--shadow-button-hover);
+}
+
+/* ტაბლეტზე გალერეა და ოთახების ბარათები ორ სვეტად განლაგდება. */
+@media (max-width: 900px) {
+  .detail-hero {
+    width: 94%;
+  }
+
+  .detail-content {
+    width: 94%;
+  }
+
+  .rooms-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ტელეფონზე გალერეა და ოთახების ბარათები ერთ სვეტზე გადადის. */
+@media (max-width: 600px) {
+  .detail-hero {
+    width: 90%;
+    height: auto;
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+
+  .detail-hero-main {
+    aspect-ratio: 16 / 10;
+  }
+
+  .detail-content {
+    width: 90%;
+  }
+
+  .detail-info {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-gallery {
+    width: 100%;
+    flex-direction: row;
+    height: auto;
+    gap: var(--space-2);
+  }
+
+  .gallery-button {
+    width: auto;
+    aspect-ratio: 16 / 10;
+  }
+
+  .detail-gallery img {
+    height: 100%;
+    border-radius: var(--radius-md);
+  }
+
+  .rooms-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="ka">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Account Settings</title>
+    <link rel="stylesheet" href="../shared/shared.css" />
+    <link rel="stylesheet" href="../profile/profile.css" />
+    <link rel="stylesheet" href="./settings.css" />
+  </head>
+  <body class="profile-page-body">
+    <header class="site-header">
+      <nav class="site-navigation">
+        <a class="brand" href="../index.html">
+          <svg
+            class="brand-icon"
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+          </svg>
+          <h2 class="header-h2">STEP BOOKING</h2>
+        </a>
+        <div class="sign-in-link-div">
+          <a class="sign-in-link" href="./settings.html"> BT </a>
+        </div>
+        <details class="mobile-menu">
+          <summary class="menu-button" aria-label="Toggle navigation menu">
+            ☰
+          </summary>
+          <div class="mobile-menu-panel">
+            <a href="../index.html" aria-current="page">Main</a>
+            <a href="../hotels/hotels.html">Hotels</a>
+            <a href="../rooms/rooms.html">Rooms</a>
+            <a href="../profile/profile.html">Profile</a>
+            <a href="../reservations/reservations.html">Reservations</a>
+            <a href="../registration/registration.html">Log out</a>
+          </div>
+        </details>
+      </nav>
+    </header>
+
+    <!-- ანგარიშის გვერდის საერთო განლაგება და გვერდითი ნავიგაცია. -->
+    <main class="profile-layout">
+      <aside class="profile-sidebar">
+        <!-- მომხმარებლის ვინაობა და საკონტაქტო ინფორმაცია. -->
+        <section class="profile-identity" aria-label="Account information">
+          <div class="profile-user-avatar">BT</div>
+          <h1>Bachana Tsirghvava</h1>
+          <p>b.tsighvava26@itstep.ge</p>
+        </section>
+
+        <!-- პროფილის, ჯავშნებისა და პარამეტრების გვერდებზე გადასვლა. -->
+        <nav class="profile-nav" aria-label="Profile navigation">
+          <a class="profile-nav-link" href="../profile/profile.html">
+            <span class="profile-nav-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+            </span>
+            <span>My Profile</span>
+          </a>
+          <a class="profile-nav-link" href="../reservations/reservations.html">
+            <span class="profile-nav-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"
+                ></path>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <path d="M16 10a4 4 0 0 1-8 0"></path>
+              </svg>
+            </span>
+            <span>Reservations</span>
+          </a>
+          <a class="profile-nav-link is-active" href="./settings.html">
+            <span class="profile-nav-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="3"></circle>
+                <path
+                  d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"
+                ></path>
+              </svg>
+            </span>
+            <span>Settings</span>
+          </a>
+
+          <div class="nav-divider"></div>
+
+          <a
+            class="profile-nav-link profile-logout"
+            href="../registration/registration.html"
+          >
+            <span class="profile-nav-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                <polyline points="16 17 21 12 16 7"></polyline>
+                <line x1="21" y1="12" x2="9" y2="12"></line>
+              </svg>
+            </span>
+            <span>Logout</span>
+          </a>
+        </nav>
+      </aside>
+
+      <!-- უსაფრთხოების პარამეტრები და ანგარიშის მართვის მოქმედებები. -->
+      <section class="profile-content settings-content">
+        <div class="profile-page-heading">
+          <h1>Account Settings</h1>
+          <p>Manage your security and account preferences</p>
+        </div>
+
+        <form class="profile-form">
+          <!-- მიმდინარე პაროლის შეცვლის ფორმა. -->
+          <section class="profile-panel">
+            <div class="profile-panel-heading">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="4" y="10" width="16" height="11" rx="2"></rect>
+                <path d="M8 10V7a4 4 0 1 1 8 0v3"></path>
+              </svg>
+              <h2>Change Password</h2>
+            </div>
+
+            <div class="profile-panel-body profile-settings-fields">
+              <div class="profile-field profile-field-full">
+                <label for="current-password">
+                  <span>*</span> Current Password
+                </label>
+                <div class="profile-input-wrap">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="4" y="10" width="16" height="11" rx="2"></rect>
+                    <path d="M8 10V7a4 4 0 1 1 8 0v3"></path>
+                  </svg>
+                  <input
+                    id="current-password"
+                    name="currentPassword"
+                    type="password"
+                    placeholder="Enter your current password"
+                    required
+                  />
+                  <button
+                    class="profile-password-toggle"
+                    type="button"
+                    aria-label="Show current password"
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"
+                      ></path>
+                      <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="profile-field">
+                <label for="new-password"><span>*</span> New Password</label>
+                <div class="profile-input-wrap">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="4" y="10" width="16" height="11" rx="2"></rect>
+                    <path d="M8 10V7a4 4 0 1 1 8 0v3"></path>
+                  </svg>
+                  <input
+                    id="new-password"
+                    name="newPassword"
+                    type="password"
+                    placeholder="Enter your new password"
+                    required
+                  />
+                  <button
+                    class="profile-password-toggle"
+                    type="button"
+                    aria-label="Show new password"
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"
+                      ></path>
+                      <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="profile-field">
+                <label for="confirm-password">
+                  <span>*</span> Confirm New Password
+                </label>
+                <div class="profile-input-wrap">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="4" y="10" width="16" height="11" rx="2"></rect>
+                    <path d="M8 10V7a4 4 0 1 1 8 0v3"></path>
+                  </svg>
+                  <input
+                    id="confirm-password"
+                    name="confirmPassword"
+                    type="password"
+                    placeholder="Confirm your new password"
+                    required
+                  />
+                  <button
+                    class="profile-password-toggle"
+                    type="button"
+                    aria-label="Show confirmed password"
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"
+                      ></path>
+                      <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="profile-actions">
+              <button
+                class="profile-button profile-button-primary"
+                type="button"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m5 12 4 4L19 6"></path>
+                </svg>
+                Update Password
+              </button>
+            </div>
+          </section>
+        </form>
+
+        <!-- გაფრთხილება და ანგარიშის სამუდამოდ წაშლის მოქმედება. -->
+        <section class="danger-zone" aria-labelledby="danger-zone-title">
+          <div class="danger-zone-heading">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path
+                d="M10.3 3.9 1.8 18.5A2 2 0 0 0 3.5 21h17a2 2 0 0 0 1.7-2.5L13.7 3.9a2 2 0 0 0-3.4 0Z"
+              ></path>
+              <path d="M12 9v4"></path>
+              <path d="M12 17h.01"></path>
+            </svg>
+            <h2 id="danger-zone-title">Danger Zone</h2>
+          </div>
+
+          <div class="danger-zone-body">
+            <div class="delete-warning">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M12 8v4"></path>
+                <path d="M12 16h.01"></path>
+              </svg>
+              <div>
+                <h3>Delete Account</h3>
+                <p>
+                  Once you delete your account, there is no going back. Please
+                  be certain.
+                </p>
+              </div>
+            </div>
+
+            <div class="delete-account-card">
+              <div class="delete-account-copy">
+                <h3>Delete your account</h3>
+                <p>
+                  This will permanently delete your account, including all your
+                  data, reservations, and preferences.
+                </p>
+              </div>
+              <button class="delete-account-button" type="button">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M3 6h18"></path>
+                  <path d="M8 6V4h8v2"></path>
+                  <path d="m19 6-1 14H6L5 6"></path>
+                  <path d="M10 11v5"></path>
+                  <path d="M14 11v5"></path>
+                </svg>
+                Delete Account
+              </button>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>

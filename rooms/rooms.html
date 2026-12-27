@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="ka">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rooms</title>
+    <link rel="stylesheet" href="../shared/shared.css" />
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="./rooms.css" />
+  </head>
+  <body>
+    <!-- საიტის ზედა ნავიგაცია. -->
+    <header class="site-header">
+      <nav class="site-navigation">
+        <a class="brand" href="../index.html">
+          <svg
+            class="brand-icon"
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+          </svg>
+          <h2 class="header-h2">STEP BOOKING</h2>
+        </a>
+        <div class="sign-in-link-div">
+          <a class="sign-in-link" href="../profile/profile.html">
+            BT
+          </a>
+        </div>
+        <details class="mobile-menu">
+          <summary class="menu-button" aria-label="Toggle navigation menu">
+            ☰
+          </summary>
+          <div class="mobile-menu-panel">
+            <a href="../index.html" aria-current="page">Main</a>
+            <a href="../hotels/hotels.html">Hotels</a>
+            <a href="../profile/profile.html">Profile</a>
+            <a href="../reservations/reservations.html">Reservations</a>
+            <a href="../profile_settings/settings.html">Settings</a>
+            <a href="../registration/registration.html">Log out</a>
+          </div>
+        </details>
+      </nav>
+    </header>
+
+    <main class="room-page">
+      <!-- ოთახის მთავარი ფოტო და არაინტერაქტიული მინიატურები. -->
+      <section class="room-gallery" aria-label="Room photos">
+        <div class="room-gallery-main">
+          <img
+            class="gallery-photo"
+            src="../images/room1.avif"
+            alt="Accessible room"
+            width="1000"
+            height="667"
+          />
+        </div>
+
+        <div class="room-gallery-thumbnails">
+          <div class="room-gallery-thumb">
+            <img
+              src="../images/room1.avif"
+              alt="Room photo 1"
+              width="1000"
+              height="667"
+            />
+          </div>
+          <div class="room-gallery-thumb">
+            <img
+              src="../images/room7.avif"
+              alt="Room photo 2"
+              width="1000"
+              height="667"
+            />
+          </div>
+          <div class="room-gallery-thumb">
+            <img
+              src="../images/room8.avif"
+              alt="Room photo 3"
+              width="1000"
+              height="667"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- ოთახის დეტალები ერთ მხარეს, ჯავშნის ფასი კი ცალკე ბარათშია. -->
+      <div class="room-layout">
+        <div class="room-details">
+          <a class="room-back-link" href="../hotels/hotels.html">
+            ← Lopota Lake Resort &amp; Spa
+          </a>
+
+          <!-- ოთახის დასახელება, ხელმისაწვდომობა და ძირითადი მაჩვენებლები. -->
+          <section class="room-overview">
+            <div class="room-title-row">
+              <div>
+                <h1>Accessible</h1>
+                <p class="room-number">Room #VIP01</p>
+              </div>
+              <span class="room-availability">Available</span>
+            </div>
+
+            <!-- ტევადობა, საწოლები, შეფასება და მიმოხილვების რაოდენობა. -->
+            <div class="room-stats">
+              <div class="room-stat">
+                <span class="room-stat-label">Capacity</span>
+                <strong>6 guests</strong>
+              </div>
+              <div class="room-stat">
+                <span class="room-stat-label">Beds</span>
+                <strong>3</strong>
+              </div>
+              <div class="room-stat">
+                <span class="room-stat-label">Rating</span>
+                <div class="room-rating">
+                  <span class="room-rating-stars" aria-label="2 out of 5 stars">
+                    <span class="star star--filled">★</span>
+                    <span class="star star--filled">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                  </span>
+                  <strong>2.6</strong>
+                </div>
+              </div>
+              <div class="room-stat">
+                <span class="room-stat-label">Reviews</span>
+                <strong>5</strong>
+              </div>
+            </div>
+          </section>
+
+          <!-- ოთახის პირობებისა და აღჭურვილობის სრული ჩამონათვალი. -->
+          <section class="room-specifications">
+            <h2>Specifications</h2>
+            <dl class="specification-list">
+              <div class="specification-row">
+                <dt>Balcony:</dt>
+                <dd>true</dd>
+              </div>
+              <div class="specification-row">
+                <dt>Bathroom:</dt>
+                <dd>2x Marble EnSuite + Jacuzzi</dd>
+              </div>
+              <div class="specification-row">
+                <dt>ButlerService:</dt>
+                <dd>true</dd>
+              </div>
+              <div class="specification-row">
+                <dt>DiningArea:</dt>
+                <dd>true</dd>
+              </div>
+              <div class="specification-row">
+                <dt>Fireplace:</dt>
+                <dd>true</dd>
+              </div>
+              <div class="specification-row">
+                <dt>LivingRoom:</dt>
+                <dd>true</dd>
+              </div>
+              <div class="specification-row">
+                <dt>MiniBar:</dt>
+                <dd>true</dd>
+              </div>
+              <div class="specification-row">
+                <dt>PrivatePool:</dt>
+                <dd>true</dd>
+              </div>
+              <div class="specification-row">
+                <dt>Safe:</dt>
+                <dd>true</dd>
+              </div>
+              <div class="specification-row">
+                <dt>Size:</dt>
+                <dd>180sqm</dd>
+              </div>
+              <div class="specification-row">
+                <dt>Smoking:</dt>
+                <dd>false</dd>
+              </div>
+              <div class="specification-row">
+                <dt>TV:</dt>
+                <dd>true</dd>
+              </div>
+              <div class="specification-row">
+                <dt>View:</dt>
+                <dd>360 Lake &amp; Mountains</dd>
+              </div>
+            </dl>
+          </section>
+
+          <!-- სტუმრების შეფასებები, ავტორები და გამოქვეყნების თარიღები. -->
+          <section class="guest-reviews">
+            <div class="reviews-heading">
+              <h2>Reviews</h2>
+              <a
+                class="review-login"
+                href="https://booking.stepacademy.ge/auth/login"
+              >
+                Write a Review
+              </a>
+            </div>
+
+            <div class="review-list">
+              <article class="review-card">
+                <div class="review-author">
+                  <span class="review-avatar">GM</span>
+                  <div>
+                    <strong>giorgi Makharadze</strong>
+                    <time datetime="2026-11-13">Nov 13, 2026</time>
+                  </div>
+                </div>
+                <div class="review-rating">
+                  <span class="room-rating-stars" aria-label="1 out of 5 stars">
+                    <span class="star star--filled">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                  </span>
+                  <strong>1.0</strong>
+                </div>
+              </article>
+
+              <article class="review-card">
+                <div class="review-author">
+                  <span class="review-avatar">SS</span>
+                  <div>
+                    <strong>saba saba</strong>
+                    <time datetime="2026-09-28">Sep 28, 2026</time>
+                  </div>
+                </div>
+                <div class="review-rating">
+                  <span class="room-rating-stars" aria-label="2 out of 5 stars">
+                    <span class="star star--filled">★</span>
+                    <span class="star star--filled">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                  </span>
+                  <strong>2.0</strong>
+                </div>
+              </article>
+
+              <article class="review-card">
+                <div class="review-author">
+                  <span class="review-avatar">GM</span>
+                  <div>
+                    <strong>Giorgi Maisuradze</strong>
+                    <time datetime="2026-08-12">Aug 12, 2026</time>
+                  </div>
+                </div>
+                <div class="review-rating">
+                  <span class="room-rating-stars" aria-label="2 out of 5 stars">
+                    <span class="star star--filled">★</span>
+                    <span class="star star--filled">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                  </span>
+                  <strong>2.0</strong>
+                </div>
+              </article>
+
+              <article class="review-card">
+                <div class="review-author">
+                  <span class="review-avatar">LC</span>
+                  <div>
+                    <strong>Levan Chaligava</strong>
+                    <time datetime="2026-08-07">Aug 7, 2026</time>
+                  </div>
+                </div>
+                <div class="review-rating">
+                  <span class="room-rating-stars" aria-label="5 out of 5 stars">
+                    <span class="star star--filled">★</span>
+                    <span class="star star--filled">★</span>
+                    <span class="star star--filled">★</span>
+                    <span class="star star--filled">★</span>
+                    <span class="star star--filled">★</span>
+                  </span>
+                  <strong>5.0</strong>
+                </div>
+              </article>
+
+              <article class="review-card">
+                <div class="review-author">
+                  <span class="review-avatar">LK</span>
+                  <div>
+                    <strong>Lasha Kakashvili</strong>
+                    <time datetime="2026-04-27">Apr 27, 2026</time>
+                  </div>
+                </div>
+                <div class="review-rating">
+                  <span class="room-rating-stars" aria-label="3 out of 5 stars">
+                    <span class="star star--filled">★</span>
+                    <span class="star star--filled">★</span>
+                    <span class="star star--filled">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                  </span>
+                  <strong>3.0</strong>
+                </div>
+              </article>
+            </div>
+          </section>
+        </div>
+
+        <!-- ღამის ფასი და ოთახის დაჯავშნაზე გადასვლის ბმული. -->
+        <aside class="room-booking-card">
+          <div class="booking-price">
+            <strong>$1,200</strong>
+            <span>/ night</span>
+          </div>
+          <a
+            class="booking-login"
+            href="https://booking.stepacademy.ge/auth/login"
+          >
+            Book this room
+          </a>
+        </aside>
+      </div>
+    </main>
+
+    <!-- გვერდის ქვედა ნაწილი და STEP Academy-ს ბმული. -->
+    <footer>
+      <a href="https://ge.itstep.org/"> Created by it step academy georgia </a>
+    </footer>
+  </body>
+</html>

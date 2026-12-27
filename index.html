@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="ka">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>STEP BOOKING</title>
+    <link rel="stylesheet" href="./shared/shared.css" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <!-- საიტის საერთო სათაური, ლოგო და მობილური მენიუს ღილაკი. -->
+    <header class="site-header">
+      <nav class="site-navigation">
+        <a class="brand" href="./index.html">
+          <svg
+            class="brand-icon"
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+          </svg>
+          <h2 class="header-h2">STEP BOOKING</h2>
+        </a>
+        <div class="sign-in-link-div">
+          <a class="sign-in-link" href="./profile/profile.html"> BT </a>
+        </div>
+        <details class="mobile-menu">
+          <summary class="menu-button" aria-label="Toggle navigation menu">
+            ☰
+          </summary>
+          <div class="mobile-menu-panel">
+            <a href="./hotels/hotels.html">Hotels</a>
+            <a href="./rooms/rooms.html">Rooms</a>
+            <a href="./profile/profile.html">Profile</a>
+            <a href="./reservations/reservations.html">Reservations</a>
+            <a href="./profile_settings/settings.html">Settings</a>
+            <a href="./registration/registration.html">Log out</a>
+          </div>
+        </details>
+      </nav>
+    </header>
+
+    <main>
+      <!-- მთავარი წარდგენის ბლოკი და სასტუმროს ძიების ველი. -->
+      <section class="hero">
+        <h2>Find your perfect stay</h2>
+        <p>Discover and book hotels worldwide with ease</p>
+        <section class="search-bar">
+          <div class="search-bar-div">
+            <input
+              type="text"
+              class="search-bar-input"
+              placeholder="Search hotels by name..."
+            />
+            <button class="search-bar-button">Search</button>
+          </div>
+        </section>
+      </section>
+      <!-- სასტუმროების სათაური, ფილტრის ვიზუალური კონტროლი და ბარათების სია. -->
+      <section class="hotel-listing">
+        <div class="hotel-header">
+          <h2>Explore Hotels</h2>
+          <div class="filter-div">
+            <svg
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              class="filter-toggle__icon"
+              aria-hidden="true"
+            >
+              <path d="M1.5 4h13M4 8h8M6 12h4" stroke-linecap="round"></path>
+            </svg>
+            <p>Filters</p>
+          </div>
+        </div>
+        <!-- ბარათები ერთსა და იმავე სტრუქტურას იყენებს; იცვლება ფოტო და სასტუმროს მონაცემები. -->
+        <div class="hotels">
+          <article class="hotel-card">
+            <a href="./hotels/hotels.html">
+              <div class="hotel-card-image">
+                <img
+                  src="./images/1.avif"
+                  alt="Lopota Lake Resort & Spa"
+                  width="1600"
+                  height="1000"
+                  loading="lazy"
+                />
+                <span class="hotel-card-badge">5 ★</span>
+              </div>
+              <div class="hotel-card-content">
+                <h3>Lopota Lake Resort & Spa</h3>
+                <div class="hotel-card-footer">
+                  <div class="star">
+                    <span class="star star--filled">★</span>
+                    <span class="star star--filled">★</span>
+                    <span class="star star--filled">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star-num">(15)</span>
+                  </div>
+                  <p>6 rooms</p>
+                </div>
+              </div>
+            </a>
+          </article>
+
+          <article class="hotel-card">
+            <a href="./hotels/hotels.html">
+              <div class="hotel-card-image">
+                <img
+                  src="./images/2.avif"
+                  alt="Hotel Kabadoni Sighnaghi"
+                  width="1600"
+                  height="1000"
+                  loading="lazy"
+                />
+                <span class="hotel-card-badge">4 ★</span>
+              </div>
+              <div class="hotel-card-content">
+                <h3>Hotel Kabadoni Sighnaghi</h3>
+                <div class="hotel-card-footer">
+                  <div class="star">
+                    <span class="star star--filled">★</span>
+                    <span class="star star--filled">★</span>
+                    <span class="star star--filled">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star-num">(4)</span>
+                  </div>
+                  <p>6 rooms</p>
+                </div>
+              </div>
+            </a>
+          </article>
+
+          <article class="hotel-card">
+            <a href="./hotels/hotels.html">
+              <div class="hotel-card-image">
+                <img
+                  src="./images/3.avif"
+                  alt="Crowne Plaza Borjomi"
+                  width="1600"
+                  height="1000"
+                  loading="lazy"
+                />
+                <span class="hotel-card-badge">5 ★</span>
+              </div>
+              <div class="hotel-card-content">
+                <h3>Crowne Plaza Borjomi</h3>
+                <div class="hotel-card-footer">
+                  <div class="star">
+                    <span class="star star--filled">★</span>
+                    <span class="star star--filled">★</span>
+                    <span class="star star--filled">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star-num">(3)</span>
+                  </div>
+                  <p>6 rooms</p>
+                </div>
+              </div>
+            </a>
+          </article>
+
+          <article class="hotel-card">
+            <a href="./hotels/hotels.html">
+              <div class="hotel-card-image">
+                <img
+                  src="./images/4.avif"
+                  alt="Sheraton Batumi Hotel"
+                  width="1600"
+                  height="1000"
+                  loading="lazy"
+                />
+                <span class="hotel-card-badge">5 ★</span>
+              </div>
+              <div class="hotel-card-content">
+                <h3>Sheraton Batumi Hotel</h3>
+                <div class="hotel-card-footer">
+                  <div class="star">
+                    <span class="star star--filled">★</span>
+                    <span class="star star--filled">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star-num">(1)</span>
+                  </div>
+                  <p>6 rooms</p>
+                </div>
+              </div>
+            </a>
+          </article>
+
+          <article class="hotel-card">
+            <a href="./hotels/hotels.html">
+              <div class="hotel-card-image">
+                <img
+                  src="./images/5.avif"
+                  alt="Radisson Blu Hotel Batumi"
+                  width="1600"
+                  height="1000"
+                  loading="lazy"
+                />
+                <span class="hotel-card-badge">5 ★</span>
+              </div>
+              <div class="hotel-card-content">
+                <h3>Radisson Blu Hotel Batumi</h3>
+                <div class="hotel-card-footer">
+                  <div class="star">
+                    <span class="star star--filled">★</span>
+                    <span class="star star--filled">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star-num">(4)</span>
+                  </div>
+                  <p>6 rooms</p>
+                </div>
+              </div>
+            </a>
+          </article>
+
+          <article class="hotel-card">
+            <a href="./hotels/hotels.html">
+              <div class="hotel-card-image">
+                <img
+                  src="./images/6.avif"
+                  alt="Fabrika Hostel & Suites"
+                  width="1600"
+                  height="1000"
+                  loading="lazy"
+                />
+                <span class="hotel-card-badge">3 ★</span>
+              </div>
+              <div class="hotel-card-content">
+                <h3>Fabrika Hostel & Suites</h3>
+                <div class="hotel-card-footer">
+                  <div class="star">
+                    <span class="star star--filled">★</span>
+                    <span class="star star--filled">★</span>
+                    <span class="star star--filled">★</span>
+                    <span class="star star--filled">★</span>
+                    <span class="star star--filled">★</span>
+                    <span class="star-num">(1)</span>
+                  </div>
+                  <p>6 rooms</p>
+                </div>
+              </div>
+            </a>
+          </article>
+
+          <article class="hotel-card">
+            <a href="./hotels/hotels.html">
+              <div class="hotel-card-image">
+                <img
+                  src="./images/7.avif"
+                  alt="Sheraton Grand Tbilisi Metechi Palace"
+                  width="1600"
+                  height="1000"
+                  loading="lazy"
+                />
+                <span class="hotel-card-badge">5 ★</span>
+              </div>
+              <div class="hotel-card-content">
+                <h3>Sheraton Grand Tbilisi Metechi Palace</h3>
+                <div class="hotel-card-footer">
+                  <div class="star">
+                    <span class="star star--filled">★</span>
+                    <span class="star star--filled">★</span>
+                    <span class="star star--filled">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star-num">(3)</span>
+                  </div>
+                  <p>6 rooms</p>
+                </div>
+              </div>
+            </a>
+          </article>
+
+          <article class="hotel-card">
+            <a href="./hotels/hotels.html">
+              <div class="hotel-card-image">
+                <img
+                  src="./images/8.avif"
+                  alt="Stamba Hotel"
+                  width="1600"
+                  height="1000"
+                  loading="lazy"
+                />
+                <span class="hotel-card-badge">5 ★</span>
+              </div>
+              <div class="hotel-card-content">
+                <h3>Stamba Hotel</h3>
+                <div class="hotel-card-footer">
+                  <div class="star">
+                    <span class="star star--filled">★</span>
+                    <span class="star star--filled">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star-num">(2)</span>
+                  </div>
+                  <p>6 rooms</p>
+                </div>
+              </div>
+            </a>
+          </article>
+
+          <article class="hotel-card">
+            <a href="./hotels/hotels.html">
+              <div class="hotel-card-image">
+                <img
+                  src="./images/9.avif"
+                  alt="The Biltmore Hotel Tbilisi"
+                  width="1600"
+                  height="1000"
+                  loading="lazy"
+                />
+                <span class="hotel-card-badge">5 ★</span>
+              </div>
+              <div class="hotel-card-content">
+                <h3>The Biltmore Hotel Tbilisi</h3>
+                <div class="hotel-card-footer">
+                  <div class="star">
+                    <span class="star star--filled">★</span>
+                    <span class="star star--filled">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star-num">(4)</span>
+                  </div>
+                  <p>6 rooms</p>
+                </div>
+              </div>
+            </a>
+          </article>
+
+          <article class="hotel-card">
+            <a href="./hotels/hotels.html">
+              <div class="hotel-card-image">
+                <img
+                  src="./images/10.webp"
+                  alt="Rooms Hotel Tbilisi"
+                  width="1600"
+                  height="1000"
+                  loading="lazy"
+                />
+                <span class="hotel-card-badge">5 ★</span>
+              </div>
+              <div class="hotel-card-content">
+                <h3>Rooms Hotel Tbilisi</h3>
+                <div class="hotel-card-footer">
+                  <div class="star">
+                    <span class="star star--filled">★</span>
+                    <span class="star star--filled">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star-num">(4)</span>
+                  </div>
+                  <p>6 rooms</p>
+                </div>
+              </div>
+            </a>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- გვერდის ქვედა ნაწილი და STEP Academy-ს ბმული. -->
+    <footer>
+      <a href="https://ge.itstep.org/"> Created by it step academy georgia </a>
+    </footer>
+  </body>
+</html>

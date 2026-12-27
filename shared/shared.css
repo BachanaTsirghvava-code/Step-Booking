@@ -1,0 +1,570 @@
+/* გლობალური დიზაინ-ცვლადები: ფერები, ტექსტი, დაშორებები და ეფექტები. */
+:root {
+  color-scheme: light;
+  font-family: var(--font-family-auth);
+  color: var(--color-text-primary);
+  background: var(--color-surface);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+
+  /* ძირითადი ფერები და ფონის გრადიენტი. */
+  --color-surface: #ffffff;
+  --color-surface-muted: #f8fafc;
+  --color-gallery-surface: #f1f5f9;
+  --color-text-primary: #1e293b;
+  --color-text-secondary: #475569;
+  --color-text-muted: #64748b;
+  --color-text-subtle: #94a3b8;
+  --color-border: #e2e8f0;
+  --color-border-hover: #cbd5e1;
+  --color-primary: #0066ff;
+  --color-primary-hover: #0d6efd;
+  --color-primary-focus: #2563eb;
+  --color-brand: #1a75ff;
+  --color-success: #10b981;
+  --color-transparent: transparent;
+  --color-star: #e2e8f0;
+  --color-star-filled: #f59e0b;
+  --color-rating-badge-surface: #fff7e6;
+  --color-footer: #0a0c10;
+  --color-footer-link: #f5deb3;
+  --color-badge-overlay: rgba(10, 12, 16, 0.8);
+  --color-focus-glow: rgba(37, 99, 235, 0.16);
+  --color-auth-background: #090c14;
+  --color-auth-panel-background: #0b0f18;
+  --color-auth-grid-line: rgba(255, 255, 255, 0.025);
+  --color-profile-grid-line: rgba(255, 255, 255, 0.035);
+  --color-success-overlay: rgba(16, 185, 129, 0.1);
+  --color-auth-glow-registration: rgba(12, 45, 105, 0.22);
+  --color-auth-glow-reset: rgba(26, 54, 103, 0.35);
+  --color-auth-accent: #0866ff;
+  --color-auth-accent-start: #1478ff;
+  --color-auth-accent-end: #0861e9;
+  --color-auth-accent-glow: rgba(0, 102, 255, 0.5);
+  --color-auth-accent-glow-soft: rgba(0, 102, 255, 0.42);
+  --color-auth-icon: #0876ff;
+  --color-auth-icon-background: #202735;
+  --color-auth-muted: #aab4c6;
+  --color-auth-muted-soft: #aab6c9;
+  --color-auth-link-hover: #60a5fa;
+  --color-auth-icon-border: rgba(255, 255, 255, 0.14);
+  --color-auth-benefit-border: rgba(255, 255, 255, 0.045);
+  --color-focus-glow-strong: rgba(37, 99, 235, 0.24);
+  --color-focus-glow-stronger: rgba(37, 99, 235, 0.35);
+  --color-focus-glow-input: rgba(37, 99, 235, 0.12);
+  --color-focus-glow-profile: rgba(0, 102, 255, 0.12);
+  --color-profile-background: #f7f9fc;
+  --color-profile-heading: #263447;
+  --color-profile-secondary: #536176;
+  --color-profile-label: #303943;
+  --color-text-strong: #334155;
+  --color-profile-icon: #52647a;
+  --color-profile-brand: #0862df;
+  --color-profile-active: #eaf7ed;
+  --color-profile-logout: #ff4d4f;
+  --color-profile-logout-surface: #fff0f0;
+  --color-profile-logout-hover: #f443361a;
+  --color-profile-logout-hover-icon: #ef4444;
+  --color-profile-border: #e5eaf1;
+  --color-profile-avatar-border: rgba(255, 255, 255, 0.3);
+  --color-profile-avatar-surface: rgba(255, 255, 255, 0.22);
+  --color-profile-email: rgba(255, 255, 255, 0.9);
+  --color-control-border: #e0e7f0;
+  --color-control-text: #586b83;
+  --color-control-icon: #8798ae;
+  --color-control-placeholder: #b7c0cc;
+  --color-control-readonly: #788ba4;
+  --color-control-trailing-icon: #a7b5c7;
+  --color-disabled-text: #b7bdc5;
+  --color-disabled-surface: #f8f9fa;
+  --color-disabled-border: #e9ecef;
+  --color-reservation-border: #dfe7f1;
+  --color-reservation-muted: #647a95;
+  --color-reservation-success: #00a45a;
+  --color-reservation-success-surface: #eaf8ef;
+  --color-reservation-info: #168cf5;
+  --color-reservation-info-surface: #eaf3ff;
+  --color-reservation-warning-surface: #fff7e8;
+  --color-danger-border: #ffc1c1;
+  --color-danger-surface: #fff7f7;
+  --color-warning-border: #ffd65a;
+  --color-warning-surface: #fffbeb;
+  --color-danger-hover: #ff7072;
+  --color-checkbox-surface: #f4f8ff;
+  --color-auth-background-soft: #f9fbff;
+  --color-auth-border-soft: #d9e6fb;
+  --color-auth-input-icon: #8191a8;
+  --color-auth-input-border: #e0e7f0;
+  --color-auth-input-surface: #f8fafc;
+  --color-auth-input-text: #1e293b;
+  --color-auth-input-placeholder: #718198;
+  --color-auth-button-shadow: rgba(8, 102, 255, 0.18);
+  --color-auth-button-shadow-strong: rgba(8, 102, 255, 0.2);
+  --color-auth-focus-outline: rgba(37, 99, 235, 0.35);
+  --color-danger: #ff4d4f;
+  --color-warning: #f59e0b;
+  --color-warning-text: #f59e0b;
+  --color-warning-surface-text: #f59e0b;
+  --color-heading-dark: #172033;
+  --color-auth-description: #aab4c6;
+  --color-auth-description-soft: #aab6c9;
+  --color-success-button-hover: #329bf7;
+  --color-reservation-card-hover: rgba(0, 0, 0, 0.1);
+  --color-reservation-shadow: rgba(15, 23, 42, 0.08);
+  --color-profile-shadow: rgba(15, 23, 42, 0.08);
+  --color-auth-shadow: rgba(15, 23, 42, 0.06);
+  --color-auth-shadow-subtle: rgba(15, 23, 42, 0.04);
+  --color-primary-button-shadow: rgba(13, 110, 253, 0.28);
+  --color-primary-button-shadow-hover: rgba(13, 110, 253, 0.32);
+  --color-primary-blue-shadow: rgba(22, 140, 245, 0.2);
+  --color-primary-glow: rgba(0, 94, 255, 0.3);
+  --color-auth-focus-shadow: rgba(37, 99, 235, 0.12);
+  --color-auth-checkbox-focus: rgba(37, 99, 235, 0.24);
+  --gradient-hero: linear-gradient(
+    180deg,
+    var(--color-surface) 0%,
+    var(--color-surface-muted) 100%
+  );
+
+  /* შრიფტები, ზომები, სისქეები და ტექსტის ხაზის პარამეტრები. */
+  --font-family-body: Verdana, Geneva, Tahoma, sans-serif;
+  --font-family-ui: Arial, sans-serif;
+  --font-family-auth: Arial, Helvetica, sans-serif;
+  --font-size-xs: 11px;
+  --font-size-sm: 13px;
+  --font-size-md: 14px;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.6rem;
+  --font-size-3xl: 2.5rem;
+  --font-size-icon: 24px;
+  --font-size-detail-title-min: 1.75rem;
+  --font-size-detail-title-fluid: 2vw;
+  --font-size-detail-title-max: 2rem;
+  --font-size-12px: 12px;
+  --font-size-15px: 15px;
+  --font-size-17px: 17px;
+  --font-size-19px: 19px;
+  --font-size-20px: 20px;
+  --font-size-21px: 21px;
+  --font-size-22px: 22px;
+  --font-size-26px: 26px;
+  --font-size-30px: 30px;
+  --font-size-32px: 32px;
+  --font-size-34px: 34px;
+  --font-size-36px: 36px;
+  --font-size-48px: 48px;
+  --font-size-auth-heading-fluid: 3.52vw;
+  --font-size-signup-heading-fluid: 3vw;
+  --font-size-room-title-min: 1.5rem;
+  --font-size-room-title-fluid: 7vw;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+  --font-weight-750: 750;
+  --line-height-1: 1;
+  --line-height-tight: 1.1;
+  --line-height-heading: 1.14;
+  --line-height-large-heading: 1.15;
+  --line-height-title: 1.2;
+  --line-height-compact: 1.25;
+  --line-height-copy: 1.4;
+  --line-height-relaxed: 1.45;
+  --line-height-normal: 1.5;
+  --line-height-description: 1.6;
+  --line-height-brand: 1.65;
+  --line-height-spacious: 1.75;
+  --letter-spacing-brand: -0.5px;
+  --letter-spacing-tight: -0.04em;
+  --letter-spacing-heading: -0.035em;
+  --letter-spacing-wide: 0.2px;
+  --letter-spacing-none: 0;
+  --text-transform-uppercase: uppercase;
+
+  /* დაშორებების მასშტაბი და კონკრეტული კომპონენტების დაშორებები. */
+  --space-none: 0;
+  --space-1px: 1px;
+  --space-1: 4px;
+  --space-1-5: 6px;
+  --space-2: 8px;
+  --space-2-5: 10px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-2px: 2px;
+  --space-3px: 3px;
+  --space-5px: 5px;
+  --space-7px: 7px;
+  --space-9px: 9px;
+  --space-14px: 14px;
+  --space-15px: 15px;
+  --space-18px: 18px;
+  --space-22px: 22px;
+  --space-26px: 26px;
+  --space-28px: 28px;
+  --space-29px: 29px;
+  --space-30px: 30px;
+  --space-36px: 36px;
+  --space-38px: 38px;
+  --space-39px: 39px;
+  --space-40px: 40px;
+  --space-42px: 42px;
+  --space-44px: 44px;
+  --space-46px: 46px;
+  --space-56px: 56px;
+  --space-58px: 58px;
+  --space-60px: 60px;
+  --space-62px: 62px;
+  --space-68px: 68px;
+  --space-72px: 72px;
+  --space-74px: 74px;
+  --space-76px: 76px;
+  --space-78px: 78px;
+  --space-88px: 88px;
+  --space-90px: 90px;
+  --space-94px: 94px;
+  --space-96px: 96px;
+  --space-104px: 104px;
+  --space-112px: 112px;
+  --space-116px: 116px;
+  --space-120px: 120px;
+  --space-122px: 122px;
+  --space-126px: 126px;
+  --space-128px: 128px;
+  --space-148px: 148px;
+  --space-240px: 240px;
+  --space-264px: 264px;
+  --space-280px: 280px;
+  --space-284px: 284px;
+  --space-340px: 340px;
+  --space-1em: 1em;
+  --space-header-height: 4.4375rem;
+  --space-5vw: 5vw;
+  --space-7vw: 7vw;
+  --space-8-3vw: 8.3vw;
+  --space-4-8vw: 4.8vw;
+  --space-25vw: 25vw;
+  --space-5pct: 5%;
+  --space-90pct: 90%;
+  --space-80pct: 80%;
+  --space-brand-icon-inset: 0.55rem;
+  --space-search-button-inline: 1.375rem;
+  --space-header-offset: 4.5rem;
+
+  /* კუთხეების დამრგვალება, ჩარჩოები და ჩრდილები. */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-card-image: 11px;
+  --radius-pill: 9999px;
+  --radius-circle: 50%;
+  --radius-search: 0.5rem;
+  --radius-none: 0;
+  --radius-3px: 3px;
+  --radius-4px: 4px;
+  --radius-7px: 7px;
+  --radius-10px: 10px;
+  --radius-14px: 14px;
+  --radius-16px: 16px;
+  --radius-17px: 17px;
+  --radius-18px: 18px;
+  --radius-20px: 20px;
+
+  --border-none: 0;
+  --border-subtle: 1px solid var(--color-border);
+  --border-primary: 1px solid var(--color-primary);
+  --border-primary-strong: 2px solid var(--color-primary);
+  --border-transparent: 1px solid var(--color-transparent);
+  --border-input: 1px solid var(--color-control-border);
+  --border-auth-form-icon: 2px solid var(--color-auth-border-soft);
+  --border-profile-picture: 2px solid var(--color-control-border);
+  --border-danger: 1px solid var(--color-danger-border);
+  --border-warning: 1px solid var(--color-warning-border);
+  --border-profile: 1px solid var(--color-profile-border);
+  --border-reservation-input: 1px solid var(--color-reservation-border);
+  --border-disabled: 1px solid var(--color-disabled-border);
+  --border-white-subtle: 1px solid var(--color-auth-icon-border);
+  --border-white-faint: 1px solid var(--color-auth-benefit-border);
+  --border-avatar: 3px solid var(--color-profile-avatar-border);
+  --border-checkbox-check: solid var(--color-transparent);
+  --border-gallery: 2px solid var(--color-transparent);
+  --border-width-medium: 2px;
+  --border-width-thick: 3px;
+  --border-width-none: 0;
+
+  --shadow-card: 0 4px 14px rgba(15, 23, 42, 0.06);
+  --shadow-card-hover: 0 8px 24px rgba(0, 51, 128, 0.12);
+  --shadow-focus: 0 0 0 4px var(--color-focus-glow);
+  --shadow-button-hover: 0 4px 12px rgba(13, 110, 253, 0.3);
+  --shadow-auth-logo: 0 0 20px var(--color-auth-accent-glow);
+  --shadow-auth-symbol: 0 10px 32px var(--color-primary-glow);
+  --shadow-auth-symbol-soft: 0 0 24px var(--color-auth-accent-glow-soft);
+  --shadow-auth-icon: 0 3px 6px var(--color-auth-shadow);
+  --shadow-auth-icon-subtle: 0 1px 2px var(--color-auth-shadow-subtle);
+  --shadow-auth-button: 0 3px 8px var(--color-auth-button-shadow);
+  --shadow-auth-button-strong: 0 3px 8px var(--color-auth-button-shadow-strong);
+  --shadow-primary-button: 0 2px 6px var(--color-primary-button-shadow);
+  --shadow-primary-button-hover: 0 3px 8px
+    var(--color-primary-button-shadow-hover);
+  --shadow-profile-card: 0 2px 5px var(--color-profile-shadow);
+  --shadow-reservation-card: 0 3px 8px var(--color-reservation-shadow);
+  --shadow-reservation-card-hover: 0 4px 8px 0
+    var(--color-reservation-card-hover);
+  --shadow-profile-button: 0 3px 8px var(--color-primary-blue-shadow);
+  --shadow-profile-input-focus: 0 0 0 3px var(--color-focus-glow-profile);
+  --shadow-auth-input-focus: 0 0 0 2px var(--color-focus-glow-input);
+
+  --outline-focus: 3px solid var(--color-auth-checkbox-focus);
+  --outline-focus-auth: 3px solid var(--color-auth-focus-outline);
+  --outline-none: 0;
+  --outline-gallery-focus: 2px solid var(--color-primary);
+  --outline-gallery-offset: 2px;
+  --outline-gallery-offset-inset: -2px;
+
+  /* hover/focus ანიმაციების ხანგრძლივობა და აჩქარების მრუდები. */
+  --duration-fast: 150ms;
+  --duration-standard: 200ms;
+  --duration-medium: 250ms;
+  --duration-slow: 300ms;
+  --duration-image: 350ms;
+  --duration-interaction: 180ms;
+  --duration-reduced-motion: 0.01ms;
+  --ease-standard: ease;
+  --ease-emphasized: cubic-bezier(0.4, 0, 0.2, 1);
+  --scroll-behavior-reduced: auto;
+  --motion-lift-small: translateY(-1px);
+  --motion-lift-card: translateY(-2px);
+  --motion-image-hover: scale(1.06);
+  --transform-center-y: translateY(-50%);
+  --transform-checkbox-check: rotate(45deg);
+  --transform-scale-base: scale(1);
+}
+
+/* ელემენტების საწყისი სტილების განულება და ზომების დათვლის საერთო წესი. */
+* {
+  box-sizing: border-box;
+  margin: var(--space-none);
+  padding: var(--space-none);
+  text-decoration: none;
+}
+
+html,
+body {
+  min-width: 320px;
+  min-height: 100%;
+}
+
+/* გვერდის ძირითადი ფონი, ტექსტის ფერი და შრიფტი. */
+body {
+  min-height: 100vh;
+  color: var(--color-text-primary);
+  background-color: var(--color-surface);
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-base);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.visually-hidden {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  padding: var(--space-none);
+  border: var(--border-none);
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+/* პროფილის, ჯავშნებისა და პარამეტრების გვერდების საერთო გვერდითი პანელი. */
+/* ეკრანის ზედა ფიქსირებული სათაური და მისი შიდა განლაგება. */
+.site-header {
+  top: 0;
+  width: 100%;
+  height: 4.4375rem;
+  border-bottom: var(--border-subtle);
+  background-color: var(--color-surface);
+  position: fixed;
+  z-index: 10;
+}
+
+.site-navigation {
+  max-width: 1280px;
+  height: 100%;
+  margin: var(--space-none) auto;
+  padding: var(--space-none) var(--space-6);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ბრენდის ლოგოსა და სახელის განლაგება. */
+.brand {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  color: var(--color-text-primary);
+}
+
+.brand-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-right: var(--space-3);
+  padding: var(--space-brand-icon-inset);
+  border-radius: var(--radius-md);
+  color: var(--color-surface);
+  background-color: var(--color-brand);
+}
+
+.header-h2 {
+  color: var(--color-text-primary);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--letter-spacing-brand);
+}
+
+/* შესვლის ღილაკის კონტეინერი და მისი hover ჩარჩო. */
+.sign-in-link-div {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-circle);
+  border: var(--border-subtle);
+  background-color: var(--color-surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--duration-slow) var(--ease-emphasized);
+}
+
+.sign-in-link-div:hover {
+  border-color: var(--color-primary);
+}
+
+.sign-in-link {
+  color: var(--color-surface);
+  background-color: var(--color-primary);
+  font-family: var(--font-family-ui);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  border-radius: var(--radius-circle);
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* მობილურზე გამოსაჩენი მენიუს ღილაკი. */
+.mobile-menu {
+  position: relative;
+  display: none;
+}
+
+.menu-button {
+  display: none;
+  border: var(--border-none);
+  color: var(--color-primary);
+  background-color: var(--color-surface);
+  font-size: var(--font-size-icon);
+  list-style: none;
+  cursor: pointer;
+}
+
+.menu-button::-webkit-details-marker {
+  display: none;
+}
+
+.mobile-menu-panel {
+  position: absolute;
+  top: calc(100% + var(--space-2));
+  right: 0;
+  z-index: 20;
+  min-width: 12rem;
+  padding: var(--space-2);
+  border: var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.mobile-menu-panel a {
+  display: block;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  color: var(--color-text-primary);
+  font-weight: inherit;
+}
+
+.mobile-menu-panel a:hover,
+.mobile-menu-panel a:focus-visible {
+  color: var(--color-primary);
+  background-color: var(--color-surface-muted);
+}
+
+/* გვერდის ქვედა ნაწილი და მისი ბმული. */
+footer {
+  width: 100%;
+  padding: var(--space-8) var(--space-none);
+  background-color: var(--color-footer);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 56px;
+}
+
+footer a {
+  color: var(--color-footer-link);
+}
+
+@media (max-width: 1024px) {
+  .sign-in-link-div {
+    display: none;
+  }
+
+  .mobile-menu {
+    display: block;
+  }
+
+  .menu-button {
+    display: block;
+    padding: var(--space-1) var(--space-2);
+  }
+}
+
+/* მობილურის სათაურის განლაგება და მენიუს ჩვენება. */
+@media (max-width: 600px) {
+  .site-header {
+    padding: var(--space-4) var(--space-5pct);
+  }
+  .site-navigation {
+    padding: var(--space-none);
+  }
+
+  .header-h2 {
+    display: none;
+  }
+
+  .sign-in-link-div {
+    display: none;
+  }
+
+  .mobile-menu {
+    display: block;
+  }
+
+  .menu-button {
+    display: block;
+    padding: var(--space-1) var(--space-2);
+  }
+}

@@ -1,0 +1,696 @@
+/* საერთო სტილები profile, settings და reservations გვერდებისთვის. */
+/* გვერდის სათაურები, ფორმის პანელები და საერთო ველების განლაგება. */
+.profile-page-body {
+  min-width: 320px;
+  min-height: 100vh;
+  color: var(--color-text-primary);
+  background-color: var(--color-profile-background);
+  font-family: var(--font-family-auth);
+}
+
+.profile-page-heading h1,
+.reservations-heading h1 {
+  margin-bottom: var(--space-2);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-36px);
+  font-weight: var(--font-weight-extrabold);
+  line-height: var(--line-height-large-heading);
+}
+
+.profile-page-heading p,
+.reservations-heading p {
+  color: var(--color-profile-secondary);
+  font-size: var(--font-size-20px);
+  line-height: var(--line-height-copy);
+}
+
+.profile-content,
+.profile-form {
+  min-width: 0;
+}
+
+.profile-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-30px);
+}
+
+.profile-panel {
+  overflow: hidden;
+  border: var(--border-subtle);
+  border-radius: var(--radius-16px);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-profile-card);
+}
+
+.profile-panel-heading {
+  display: flex;
+  min-height: 74px;
+  align-items: center;
+  gap: var(--space-2-5);
+  padding: var(--space-none) var(--space-30px);
+  border-bottom: var(--border-subtle);
+}
+
+.profile-picture-panel .profile-panel-heading,
+.settings-content .profile-panel-heading {
+  background-color: var(--color-surface-muted);
+}
+
+.profile-panel-heading svg {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  color: var(--color-primary);
+}
+
+.profile-panel-heading h2 {
+  color: var(--color-profile-heading);
+  font-size: var(--font-size-17px);
+  font-weight: var(--font-weight-bold);
+}
+
+.profile-panel-body {
+  padding: var(--space-30px);
+}
+
+.profile-field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--space-9px);
+}
+
+.profile-field-full {
+  grid-column: 1 / -1;
+}
+
+.profile-field label {
+  color: var(--color-profile-label);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-medium);
+}
+
+.profile-field label span {
+  color: var(--color-danger);
+}
+
+.profile-input-wrap {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  height: 50px;
+  align-items: center;
+}
+
+.profile-input-wrap > svg {
+  position: absolute;
+  z-index: 1;
+  left: var(--space-4);
+  width: 16px;
+  height: 16px;
+  color: var(--color-control-icon);
+  pointer-events: none;
+}
+
+.profile-input-wrap input {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  padding: var(--space-none) var(--space-42px) var(--space-none) var(--space-39px);
+  border: var(--border-input);
+  border-radius: var(--radius-lg);
+  outline: var(--outline-none);
+  color: var(--color-control-text);
+  background-color: var(--color-auth-input-surface);
+  font-family: inherit;
+  font-size: var(--font-size-md);
+}
+
+.profile-input-wrap input:hover {
+  border-color: var(--color-text-subtle);
+  background: var(--color-surface);
+}
+
+.profile-input-wrap input::placeholder {
+  color: var(--color-control-placeholder);
+  opacity: 1;
+}
+
+.profile-input-wrap input:focus {
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-profile-input-focus);
+}
+
+.profile-input-wrap input[readonly] {
+  color: var(--color-control-readonly);
+  cursor: default;
+}
+
+.profile-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-22px);
+}
+
+.profile-button {
+  display: inline-flex;
+  min-width: 148px;
+  min-height: 52px;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2-5);
+  padding: var(--space-none) var(--space-6);
+  border: var(--border-transparent);
+  border-radius: var(--radius-lg);
+  font-family: inherit;
+  font-size: var(--font-size-15px);
+  font-weight: var(--font-weight-bold);
+}
+
+.profile-button svg {
+  width: 18px;
+  height: 18px;
+}
+
+.profile-button-primary {
+  min-width: 200px;
+  color: var(--color-surface);
+  background-color: var(--color-reservation-info);
+  box-shadow: var(--shadow-profile-button);
+  cursor: pointer;
+  transition: background-color var(--duration-interaction) var(--ease-standard);
+}
+
+.profile-button-primary:hover {
+  background-color: var(--color-success-button-hover);
+}
+
+/* გვერდის ძირითადი ბადე: მომხმარებლის ნავიგაცია და არჩეული შიგთავსი. */
+.profile-layout {
+  display: grid;
+  width: min(1170px, calc(100% - var(--space-12)));
+  grid-template-columns: var(--space-284px) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-38px);
+  margin: var(--space-none) auto var(--space-none);
+  padding: var(--space-112px) var(--space-none) var(--space-16);
+}
+
+.profile-sidebar {
+  position: sticky;
+  top: calc(var(--space-header-height) + var(--space-4));
+  align-self: start;
+  overflow: hidden;
+  border: var(--border-profile);
+  border-radius: var(--radius-18px);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-profile-card);
+}
+
+/* პროფილის ბარათის ვინაობის ნაწილი, ავატარი და მომხმარებლის მონაცემები. */
+.profile-identity {
+  display: flex;
+  height: 244px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-surface);
+  background-color: var(--color-profile-brand);
+  background-size: var(--space-28px) var(--space-28px);
+}
+
+.profile-user-avatar {
+  display: flex;
+  width: 96px;
+  height: 96px;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--space-6);
+  border: var(--border-avatar);
+  border-radius: var(--radius-circle);
+  color: var(--color-surface);
+  background-color: var(--color-profile-avatar-surface);
+  font-size: var(--font-size-icon);
+  font-weight: var(--font-weight-bold);
+}
+
+.profile-identity h1 {
+  max-width: 100%;
+  margin: var(--space-none) var(--space-3) var(--space-1-5);
+  font-size: var(--font-size-19px);
+  font-weight: var(--font-weight-bold);
+  text-align: center;
+}
+
+.profile-identity p {
+  color: var(--color-profile-email);
+  font-size: var(--font-size-md);
+}
+
+/* პროფილის, პარამეტრებისა და ჯავშნების გვერდებს შორის გადასასვლელი ბმულები. */
+.profile-nav {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-22px);
+}
+
+.profile-nav-link {
+  display: flex;
+  min-height: 68px;
+  align-items: center;
+  gap: var(--space-14px);
+  padding: var(--space-none) var(--space-22px);
+  border-radius: var(--radius-lg);
+  color: var(--color-profile-secondary);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+}
+
+.profile-nav-icon {
+  display: flex;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-10px);
+  color: var(--color-profile-icon);
+  background-color: var(--color-profile-background);
+}
+
+.profile-nav-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.nav-divider {
+  height: 1px;
+  margin: var(--space-4) var(--space-none);
+  background: var(--color-border);
+}
+
+.profile-nav-link.is-active {
+  color: var(--color-primary);
+  background-color: var(--color-profile-active);
+}
+
+.profile-nav-link:not(.is-active):hover {
+  color: var(--color-primary);
+  background-color: var(--color-surface-muted);
+}
+
+.profile-nav-link:not(.is-active):hover span {
+  background: var(--color-profile-active);
+}
+
+.profile-nav-link:not(.is-active):hover svg {
+  color: var(--color-primary);
+}
+
+.profile-nav-link.is-active .profile-nav-icon {
+  color: var(--color-surface);
+  background-color: var(--color-primary);
+}
+
+.profile-nav-link.profile-logout {
+  min-height: 64px;
+  padding: var(--space-4) var(--space-6);
+  border-radius: var(--radius-lg);
+  color: var(--color-profile-logout);
+}
+
+.profile-nav-link.profile-logout:hover .profile-nav-icon {
+  background: var(--color-profile-logout-hover-icon);
+}
+
+.profile-nav-link.profile-logout:hover {
+  color: var(--color-profile-logout);
+  background: var(--color-profile-logout-hover);
+}
+
+.profile-nav-link.profile-logout:hover > span:last-child {
+  background: var(--color-transparent);
+}
+
+.profile-nav-link.profile-logout:hover svg {
+  color: var(--color-surface);
+}
+
+.profile-logout .profile-nav-icon {
+  color: var(--color-profile-logout);
+  background-color: var(--color-profile-logout-surface);
+}
+
+/* ტაბლეტის ეკრანზე გვერდითა მენიუსა და ბარათებს შორის სივრცე მცირდება. */
+@media (max-width: 900px) {
+  .profile-panel-heading,
+  .profile-panel-body {
+    padding-right: var(--space-6);
+    padding-left: var(--space-6);
+  }
+
+  .profile-layout {
+    grid-template-columns: 250px minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+
+  .profile-nav {
+    padding: var(--space-4);
+  }
+
+  .profile-nav-link {
+    padding: var(--space-none) var(--space-14px);
+  }
+}
+
+@media (max-width: 840px) {
+  .profile-field-full {
+    grid-column: auto;
+  }
+}
+
+/* ვიწრო ეკრანზე გვერდითი მენიუ კონტენტის ზემოთ გადადის. */
+@media (max-width: 1024px) {
+  .profile-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-12);
+  }
+
+  .profile-sidebar {
+    position: static;
+  }
+
+  .profile-identity {
+    display: grid;
+    height: auto;
+    min-height: 148px;
+    grid-template-columns: 78px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-content: center;
+    column-gap: var(--space-26px);
+    padding: var(--space-6) var(--space-36px);
+    background-image:
+      linear-gradient(var(--color-profile-grid-line) 1px, var(--color-transparent) 1px),
+      linear-gradient(90deg, var(--color-profile-grid-line) 1px, var(--color-transparent) 1px);
+  }
+
+  .profile-user-avatar {
+    width: 78px;
+    height: 78px;
+    grid-row: 1 / span 2;
+    margin: var(--space-none);
+  }
+
+  .profile-identity h1 {
+    margin: var(--space-none) var(--space-none) var(--space-1-5);
+    text-align: left;
+  }
+
+  .profile-nav {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-2);
+    padding: var(--space-4) var(--space-26px);
+  }
+
+  .profile-nav-link {
+    min-height: 56px;
+    gap: var(--space-3);
+    padding: var(--space-none) var(--space-2-5);
+    white-space: nowrap;
+  }
+
+  .profile-nav-link.profile-logout {
+    min-height: 56px;
+    padding: var(--space-none) var(--space-2-5);
+  }
+
+  .nav-divider {
+    display: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .profile-panel-heading {
+    min-height: 62px;
+  }
+
+  .profile-form {
+    gap: var(--space-5);
+  }
+
+  .profile-panel-body {
+    padding-top: var(--space-22px);
+    padding-bottom: var(--space-22px);
+  }
+
+  .profile-layout {
+    width: calc(100% - var(--space-12));
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+  }
+
+  .profile-sidebar {
+    position: static;
+  }
+
+  .profile-identity {
+    display: grid;
+    height: auto;
+    min-height: 148px;
+    grid-template-columns: 76px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-content: center;
+    column-gap: var(--space-5);
+    padding: var(--space-22px) var(--space-26px);
+  }
+
+  .profile-user-avatar {
+    width: 76px;
+    height: 76px;
+    grid-row: 1 / span 2;
+    margin: var(--space-none);
+    font-size: var(--font-size-21px);
+  }
+
+  .profile-identity h1 {
+    margin: var(--space-none) var(--space-none) var(--space-1-5);
+    align-self: end;
+    text-align: left;
+  }
+
+  .profile-identity p {
+    align-self: start;
+  }
+
+  .profile-nav {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-5) var(--space-26px);
+  }
+
+  .profile-nav-link {
+    min-height: 72px;
+    gap: var(--space-4);
+    padding: var(--space-none) var(--space-4);
+    font-size: var(--font-size-base);
+  }
+
+  .profile-nav-icon {
+    width: 56px;
+    height: 56px;
+    flex-basis: 56px;
+  }
+
+  .profile-nav-icon svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .profile-nav-link.profile-logout {
+    min-height: 72px;
+    padding: var(--space-none) var(--space-4);
+    border-top: var(--border-none);
+    border-radius: var(--radius-lg);
+  }
+
+  .nav-divider {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .profile-panel-heading,
+  .profile-panel-body {
+    padding-right: var(--space-4);
+    padding-left: var(--space-4);
+  }
+
+  .profile-page-heading h1 {
+    font-size: var(--font-size-30px);
+  }
+
+  .profile-page-heading p {
+    font-size: var(--font-size-base);
+  }
+
+  .profile-actions {
+    gap: var(--space-2-5);
+  }
+
+  .profile-button {
+    min-width: 0;
+    flex: 1;
+    padding: var(--space-none) var(--space-3);
+    font-size: var(--font-size-sm);
+  }
+
+  .profile-layout {
+    width: calc(100% - var(--space-12));
+  }
+
+  .profile-nav {
+    padding: var(--space-14px);
+  }
+
+  .profile-nav-link {
+    min-height: 62px;
+    gap: var(--space-3);
+    padding: var(--space-none) var(--space-3);
+    font-size: var(--font-size-md);
+  }
+
+  .profile-nav-icon {
+    width: 44px;
+    height: 44px;
+    flex-basis: 44px;
+  }
+
+  .profile-nav-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .profile-identity {
+    min-height: 126px;
+    grid-template-columns: 64px minmax(0, 1fr);
+    column-gap: var(--space-4);
+    padding: var(--space-18px);
+  }
+
+  .profile-user-avatar {
+    width: 64px;
+    height: 64px;
+    flex-basis: 64px;
+    font-size: var(--font-size-19px);
+  }
+
+  .profile-identity h1 {
+    margin: var(--space-none) var(--space-none) var(--space-1);
+    font-size: var(--font-size-base);
+  }
+
+  .profile-identity p {
+    font-size: var(--font-size-12px);
+  }
+}
+
+.profile-view {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-30px);
+}
+
+.profile-picture-body {
+  display: flex;
+  align-items: center;
+  gap: var(--space-40px);
+}
+
+.profile-picture-preview {
+  display: flex;
+  width: 120px;
+  height: 120px;
+  flex: 0 0 120px;
+  align-items: center;
+  justify-content: center;
+  border: var(--border-profile-picture);
+  border-radius: var(--radius-16px);
+  color: var(--color-text-muted);
+  background-color: var(--color-surface-muted);
+  font-size: var(--font-size-34px);
+  font-weight: var(--font-weight-bold);
+}
+
+.profile-picture-upload {
+  min-width: 0;
+  flex: 1;
+}
+
+.profile-picture-upload h3 {
+  margin-bottom: var(--space-2-5);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-bold);
+}
+
+.profile-picture-upload p {
+  margin-bottom: var(--space-3);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-md);
+}
+
+.profile-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--space-22px);
+  row-gap: var(--space-6);
+}
+
+.profile-input-wrap > .profile-input-trailing-icon {
+  right: var(--space-4);
+  left: auto;
+  color: var(--color-control-trailing-icon);
+}
+
+.profile-picture-panel .profile-input-wrap input {
+  font-size: var(--font-size-base);
+}
+
+.profile-button-secondary {
+  color: var(--color-disabled-text);
+  background-color: var(--color-disabled-surface);
+}
+
+.profile-button-secondary:disabled {
+  border-color: var(--color-disabled-border);
+  cursor: not-allowed;
+}
+
+@media (max-width: 840px) {
+  .profile-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .profile-fields {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-18px);
+  }
+
+  .profile-picture-body {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-6);
+  }
+
+  .profile-picture-preview {
+    width: 120px;
+    height: 120px;
+    flex-basis: 120px;
+    align-self: center;
+  }
+}

@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="ka">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Create a STEP BOOKING guest account."
+    />
+    <title>Create Account</title>
+    <link rel="stylesheet" href="../shared/shared.css" />
+    <link rel="stylesheet" href="../registration/registration.css" />
+    <link rel="stylesheet" href="./new-account.css" />
+  </head>
+  <body>
+    <main class="auth-page">
+      <!-- ბრენდის წარდგენა და ანგარიშის უპირატესობების ჩამონათვალი. -->
+      <section class="brand-panel" aria-labelledby="brand-title">
+        <div class="brand-message">
+          <div class="brand-symbol" aria-hidden="true">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="40"
+              height="40"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M19 21V5a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v16"></path>
+              <path d="M1 21h22"></path>
+              <path d="M9 7h1"></path>
+              <path d="M9 11h1"></path>
+              <path d="M9 15h1"></path>
+              <path d="M14 7h1"></path>
+              <path d="M14 11h1"></path>
+              <path d="M14 15h1"></path>
+            </svg>
+          </div>
+
+          <h1 id="brand-title">STEP BOOKING</h1>
+          <p class="brand-description">
+            Book your perfect hotel stay in minutes with instant confirmation
+            and real guest reviews.
+          </p>
+
+          <!-- სერვისის მთავარი სარგებელი ახალი მომხმარებლებისთვის. -->
+          <ul class="benefits-list">
+            <li>
+              <span class="benefit-icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="m5 12 4 4L19 6"></path>
+                </svg>
+              </span>
+              <span class="benefit-copy">
+                <strong>Best Price Deals</strong>
+                <span>Discover great offers on hotels, apartments, and stays</span>
+              </span>
+            </li>
+            <li>
+              <span class="benefit-icon" aria-hidden="true">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M13 2 3 14h8l-1 8 11-12h-8l1-8z"></path>
+                </svg>
+              </span>
+              <span class="benefit-copy">
+                <strong>Instant Confirmation</strong>
+                <span>Secure your room in just a few clicks</span>
+              </span>
+            </li>
+            <li>
+              <span class="benefit-icon" aria-hidden="true">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"></path>
+                </svg>
+              </span>
+              <span class="benefit-copy">
+                <strong>24/7 Guest Support</strong>
+                <span>Our team is here day and night to help with your stay</span>
+              </span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ანგარიშის შესაქმნელი ფორმის პანელი. -->
+      <section class="form-panel" aria-labelledby="account-title">
+        <div class="form-content">
+          <div class="form-icon" aria-hidden="true">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </div>
+
+          <h2 id="account-title">Create your guest account</h2>
+          <p class="form-description">
+            Book hotels, manage reservations, and save your favorite stays in
+            one place.
+          </p>
+
+          <!-- პირადი მონაცემები, ელფოსტა და ახალი პაროლი. -->
+          <div class="account-fields">
+            <div class="name-fields">
+              <label class="input-wrap">
+                <span class="visually-hidden">First name</span>
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+                <input
+                  type="text"
+                  name="firstName"
+                  autocomplete="given-name"
+                  placeholder="First name"
+                  required
+                />
+              </label>
+
+              <label class="input-wrap">
+                <span class="visually-hidden">Last name</span>
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+                <input
+                  type="text"
+                  name="lastName"
+                  autocomplete="family-name"
+                  placeholder="Last name"
+                  required
+                />
+              </label>
+            </div>
+
+            <label class="input-wrap">
+              <span class="visually-hidden">Email address</span>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+              <input
+                type="email"
+                name="email"
+                autocomplete="email"
+                placeholder="Email address"
+                required
+              />
+            </label>
+
+            <label class="input-wrap password-field">
+              <span class="visually-hidden">Password</span>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="4" y="10" width="16" height="11" rx="2"></rect>
+                <path d="M8 10V7a4 4 0 1 1 8 0v3"></path>
+              </svg>
+              <input
+                type="password"
+                name="password"
+                autocomplete="new-password"
+                placeholder="Password (min. 6 characters)"
+                minlength="6"
+                required
+              />
+            </label>
+          </div>
+
+          <!-- ანგარიშის შექმნის მოქმედება და შესვლის გვერდზე გადასვლა. -->
+          <button class="create-account-button" type="button">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+              <polyline points="10 17 15 12 10 7"></polyline>
+              <line x1="15" y1="12" x2="3" y2="12"></line>
+            </svg>
+            Create Account
+          </button>
+
+          <p class="sign-in-prompt">
+            Already have an account?
+            <a href="../registration/registration.html">Sign in</a>
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

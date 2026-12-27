@@ -1,0 +1,612 @@
+/* საერთო სტილები registration, password-reset და new-account გვერდებისთვის. */
+.auth-page {
+  display: grid;
+  min-width: 320px;
+  min-height: 100vh;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  color: var(--color-text-primary);
+  font-family: var(--font-family-auth);
+}
+
+.auth-page a {
+  color: inherit;
+}
+
+.auth-promo,
+.brand-panel {
+  display: flex;
+  min-height: 100vh;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-surface-muted);
+}
+
+.brand-panel {
+  overflow: hidden;
+}
+
+.auth-form-panel,
+.form-panel {
+  display: flex;
+  min-height: 100vh;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-surface);
+}
+
+.brand-message {
+  width: min(475px, 100%);
+  text-align: center;
+}
+
+.brand-symbol {
+  display: grid;
+  width: 76px;
+  height: 76px;
+  place-items: center;
+  margin: var(--space-none) auto var(--space-42px);
+  border-radius: var(--radius-17px);
+  color: var(--color-surface);
+}
+
+.brand-symbol svg {
+  width: 40px;
+  height: 40px;
+}
+
+.benefits-list,
+.recovery-benefits {
+  display: grid;
+  max-width: 475px;
+  gap: var(--space-26px);
+  margin: var(--space-12) auto var(--space-none);
+  padding: var(--space-none);
+  list-style: none;
+  text-align: left;
+}
+
+.benefits-list li,
+.recovery-benefits li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.benefit-icon {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  flex: 0 0 46px;
+  place-items: center;
+  border-radius: var(--radius-lg);
+  color: var(--color-auth-icon);
+  background: var(--color-auth-icon-background);
+}
+
+.benefit-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.benefit-copy {
+  display: grid;
+  gap: var(--space-5px);
+}
+
+.benefit-copy strong {
+  color: var(--color-surface-muted);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-bold);
+}
+
+.benefit-copy span {
+  color: var(--color-auth-muted-soft);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-relaxed);
+}
+
+.form-content,
+.auth-form-content {
+  text-align: center;
+}
+
+.auth-input-wrap input,
+.email-input-wrap input,
+.input-wrap input {
+  transition:
+    border-color var(--duration-interaction) var(--ease-standard),
+    box-shadow var(--duration-interaction) var(--ease-standard),
+    background-color var(--duration-interaction) var(--ease-standard);
+}
+
+.email-input-wrap input::placeholder,
+.input-wrap input::placeholder {
+  color: var(--color-auth-input-placeholder);
+}
+
+.auth-input-wrap input:not(:focus):hover,
+.email-input-wrap input:not(:focus):hover,
+.input-wrap input:not(:focus):hover {
+  border-color: var(--color-border-hover);
+  background-color: var(--color-surface);
+}
+
+.auth-input-wrap input:focus,
+.email-input-wrap input:focus,
+.input-wrap input:focus {
+  border-color: var(--color-primary-focus);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-auth-input-focus);
+}
+
+.auth-submit,
+.reset-form button,
+.create-account-button {
+  transition:
+    background-color var(--duration-interaction) var(--ease-standard),
+    box-shadow var(--duration-interaction) var(--ease-standard),
+    transform var(--duration-interaction) var(--ease-standard);
+}
+
+.auth-submit:hover,
+.reset-form button:hover,
+.create-account-button:hover {
+  transform: var(--motion-lift-small);
+  background-color: var(--color-brand);
+  box-shadow: var(--shadow-primary-button-hover);
+}
+
+.reset-form button svg,
+.create-account-button svg {
+  width: 20px;
+  height: 20px;
+}
+
+.auth-options a,
+.auth-register a,
+.back-link,
+.sign-in-prompt a {
+  transition: color var(--duration-interaction) var(--ease-standard);
+}
+
+.auth-options a:hover,
+.auth-register a:hover,
+.back-link:hover,
+.sign-in-prompt a:hover {
+  color: var(--color-auth-link-hover);
+}
+
+@media (max-width: 1024px) {
+  .auth-page {
+    display: block;
+  }
+
+  .auth-promo,
+  .brand-panel {
+    display: none;
+  }
+}
+
+.form-icon {
+  display: grid;
+  width: 60px;
+  height: 60px;
+  place-items: center;
+  margin: var(--space-none) auto var(--space-28px);
+  border: var(--border-auth-form-icon);
+  border-radius: var(--radius-14px);
+  color: var(--color-auth-accent);
+  background: var(--color-auth-background-soft);
+}
+
+.form-icon svg {
+  width: 28px;
+  height: 28px;
+}
+
+/* მარცხენა სარეკლამო პანელი: ბრენდის ტექსტი და მომსახურების მაჩვენებლები. */
+.auth-promo {
+  padding: var(--space-8) var(--space-6);
+  background-color: var(--color-auth-background);
+  background-image:
+    linear-gradient(var(--color-auth-grid-line) 1px, var(--color-transparent) 1px),
+    linear-gradient(90deg, var(--color-auth-grid-line) 1px, var(--color-transparent) 1px),
+    radial-gradient(
+      ellipse at 50% 45%,
+      var(--color-auth-glow-registration),
+      var(--color-transparent) 62%
+    );
+  background-size:
+    25px 25px,
+    25px 25px,
+    auto;
+}
+
+.auth-promo-content {
+  width: min(400px, 100%);
+  text-align: center;
+}
+
+.auth-brand-icon {
+  display: flex;
+  width: 80px;
+  height: 80px;
+  align-items: center;
+  justify-content: center;
+  margin: var(--space-none) auto var(--space-6);
+  border-radius: var(--radius-10px);
+  color: var(--color-surface);
+  background: var(--color-auth-accent);
+  box-shadow: var(--shadow-auth-logo);
+}
+
+.auth-brand-icon svg {
+  width: 40px;
+  height: 40px;
+}
+
+.auth-promo h1 {
+  margin: var(--space-none) var(--space-none) var(--space-3);
+  color: var(--color-surface);
+  font-size: var(--font-size-48px);
+  white-space: nowrap;
+  font-weight: var(--font-weight-extrabold);
+  letter-spacing: var(--letter-spacing-brand);
+  line-height: var(--line-height-tight);
+}
+
+.auth-promo-description {
+  max-width: 380px;
+  margin: var(--space-none) auto;
+  color: var(--color-auth-muted);
+  font-size: var(--font-size-lg);
+  line-height: var(--line-height-spacious);
+}
+
+.auth-stats {
+  display: grid;
+  max-width: 350px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: var(--space-8) auto var(--space-none);
+}
+
+/* თითოეული სტატისტიკური მაჩვენებლის წარწერის განლაგება. */
+.auth-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1-5);
+}
+
+.auth-stat strong {
+  color: var(--color-auth-accent);
+  font-size: var(--font-size-34px);
+  font-weight: var(--font-weight-extrabold);
+  line-height: var(--line-height-1);
+}
+
+.auth-stat span {
+  color: var(--color-auth-muted);
+  font-size: var(--font-size-md);
+  letter-spacing: var(--letter-spacing-wide);
+  text-transform: var(--text-transform-uppercase);
+}
+
+/* შესვლის ფორმის მარჯვენა პანელი და სათაურის ხატულა. */
+.auth-form-panel {
+  padding: var(--space-6) var(--space-5);
+}
+
+.auth-form-content {
+  width: min(480px, 100%);
+}
+
+.auth-login-icon {
+  display: flex;
+  width: 64px;
+  height: 64px;
+  align-items: center;
+  justify-content: center;
+  margin: var(--space-none) auto var(--space-22px);
+  border: var(--border-subtle);
+  border-radius: var(--radius-lg);
+  color: var(--color-auth-accent);
+  background-color: var(--color-surface-muted);
+  box-shadow: var(--shadow-auth-icon);
+}
+
+.auth-login-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.auth-form-content h2 {
+  margin: var(--space-none);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-32px);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-title);
+}
+
+.auth-form-description {
+  margin: var(--space-2) var(--space-none) var(--space-40px);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-normal);
+  white-space: nowrap;
+}
+
+.auth-fields {
+  display: grid;
+  gap: var(--space-28px);
+  margin: var(--space-none) auto;
+}
+
+/* ელფოსტისა და პაროლის ველები, ხატულები და ველების ფოკუსის ქცევა. */
+.auth-input-wrap {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  height: 44px;
+  align-items: center;
+}
+
+.auth-input-wrap > svg {
+  position: absolute;
+  left: var(--space-3);
+  width: 14px;
+  height: 14px;
+  color: var(--color-text-muted);
+  pointer-events: none;
+}
+
+.auth-input-wrap input {
+  width: 100%;
+  height: 52px;
+  padding: var(--space-none) var(--space-3) var(--space-none) var(--space-40px);
+  border: var(--border-subtle);
+  border-radius: var(--radius-sm);
+  outline: var(--outline-none);
+  color: var(--color-text-primary);
+  background-color: var(--color-surface-muted);
+  font-size: var(--font-size-lg);
+}
+
+.auth-input-wrap input::placeholder {
+  color: var(--color-text-muted);
+  opacity: 1;
+}
+
+/* „დამახსოვრება“ არჩევანი და პაროლის აღდგენის ბმული. */
+.auth-options {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  margin: var(--space-6) auto var(--space-6);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-base);
+}
+
+/* მონიშნული მდგომარეობის ჩეკბოქსი და მისი ფოკუსის ხილული ჩარჩო. */
+.remember-option {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  cursor: pointer;
+}
+
+.remember-option input {
+  display: grid;
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  place-content: center;
+  margin: var(--space-none);
+  appearance: none;
+  border: var(--border-subtle);
+  border-radius: var(--radius-4px);
+  background-color: var(--color-checkbox-surface);
+  cursor: pointer;
+  transition:
+    border-color var(--duration-interaction) var(--ease-standard),
+    background-color var(--duration-interaction) var(--ease-standard),
+    box-shadow var(--duration-interaction) var(--ease-standard);
+}
+
+.remember-option input::after {
+  width: 4px;
+  height: 7px;
+  border: var(--border-checkbox-check);
+  border-width: var(--border-width-none) var(--border-width-medium) var(--border-width-medium) var(--border-width-none);
+  content: "";
+  transform: var(--transform-checkbox-check);
+}
+
+.remember-option input:hover {
+  border-color: var(--color-auth-accent);
+  background-color: var(--color-surface);
+}
+
+.remember-option input:checked {
+  border-color: var(--color-auth-accent);
+  background-color: var(--color-auth-accent);
+}
+
+.remember-option input:checked::after {
+  border-color: var(--color-surface);
+}
+
+.remember-option input:checked:hover {
+  border-color: var(--color-brand);
+  background-color: var(--color-brand);
+}
+
+.remember-option input:focus-visible {
+  outline: var(--outline-focus);
+  outline-offset: var(--space-2px);
+}
+
+.auth-options a {
+  color: var(--color-auth-accent);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-md);
+}
+
+.auth-register a {
+  color: var(--color-auth-accent);
+  font-weight: var(--font-weight-semibold);
+}
+
+.auth-submit {
+  display: block;
+  width: min(480px, 100%);
+  height: 60px;
+  margin: var(--space-none) auto;
+  border: var(--border-none);
+  border-radius: var(--radius-sm);
+  color: var(--color-surface);
+  background-color: var(--color-auth-accent);
+  box-shadow: var(--shadow-primary-button);
+  cursor: pointer;
+  font-size: var(--font-size-17px);
+  font-weight: var(--font-weight-bold);
+}
+
+/* ფორმის მთავარი ღილაკი და ალტერნატიული შესვლის გამყოფი. */
+.auth-divider {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: var(--space-3);
+  margin: var(--space-28px) auto var(--space-18px);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-base);
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  height: 1px;
+  flex: 1;
+  background-color: var(--color-border);
+  content: "";
+}
+
+.auth-register {
+  margin: var(--space-1em) var(--space-none);
+  color: var(--color-text-strong);
+  font-size: var(--font-size-base);
+  white-space: nowrap;
+}
+
+/* მობილურზე ფორმის გაფართოება და უფრო კომპაქტური ზომები. */
+@media (max-width: 700px) {
+  .auth-form-panel {
+    min-height: 680px;
+    padding: var(--space-56px) var(--space-6);
+  }
+
+  .auth-form-content {
+    width: min(480px, 100%);
+  }
+
+  .auth-fields,
+  .auth-submit,
+  .auth-divider {
+    width: 100%;
+  }
+
+  .auth-options,
+  .auth-register {
+    width: 100%;
+  }
+
+  .auth-register {
+    white-space: normal;
+  }
+
+  .auth-login-icon {
+    width: 64px;
+    height: 64px;
+    margin-bottom: var(--space-30px);
+    border-radius: var(--radius-lg);
+  }
+
+  .auth-login-icon svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  .auth-form-content h2 {
+    font-size: var(--font-size-36px);
+  }
+
+  .auth-form-description {
+    margin: var(--space-14px) var(--space-none) var(--space-42px);
+    font-size: var(--font-size-lg);
+    white-space: normal;
+  }
+
+  .auth-fields {
+    gap: var(--space-5);
+  }
+
+  .auth-input-wrap {
+    height: 52px;
+  }
+
+  .auth-input-wrap > svg {
+    left: var(--space-4);
+    width: 18px;
+    height: 18px;
+  }
+
+  .auth-input-wrap input {
+    padding: var(--space-none) var(--space-4) var(--space-none) var(--space-12);
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-base);
+  }
+
+  .auth-options {
+    margin: var(--space-5) var(--space-none) var(--space-6);
+    font-size: var(--font-size-base);
+  }
+
+  .remember-option {
+    gap: var(--space-2);
+  }
+
+  .remember-option input {
+    width: 16px;
+    height: 16px;
+  }
+
+  .auth-submit {
+    height: 60px;
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-17px);
+  }
+
+  .auth-divider {
+    gap: var(--space-4);
+    margin: var(--space-40px) var(--space-none) var(--space-26px);
+    font-size: var(--font-size-base);
+  }
+
+  .auth-register {
+    font-size: var(--font-size-17px);
+  }
+}
+
+/* ძალიან ვიწრო ეკრანებზე გვერდითი შიდა დაშორებების შემცირება. */
+@media (max-width: 420px) {
+  .auth-form-panel {
+    padding-right: var(--space-2-5);
+    padding-left: var(--space-2-5);
+  }
+
+  .auth-form-content h2 {
+    font-size: var(--font-size-30px);
+  }
+}
